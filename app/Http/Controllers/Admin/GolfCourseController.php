@@ -1,0 +1,101 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Models\Destination;
+use App\Models\GolfCourse;
+use App\Models\Package;
+use Illuminate\Http\Request;
+
+/** Golf course pages (/golf-course/{slug}), copied from goeurogolf.com. Editors can manage them (AdminUser::EDITOR_AREAS). */
+class GolfCourseController extends AdminController
+{
+    public function index(Request $request)
+    {
+        $destinations = Destination::orderBy('sort')->get();
+        $country = $destinations->firstWhere('slug', $request->input('country'));
+        $items = GolfCourse::with('destination')->withCount('packages')
+            ->when($country, fn ($q) => $q->where('destination_id', $country->id))
+            ->when($request->filled('q'), fn ($q) => $q->where('name', 'like', '%'.$request->input('q').'%'))
+            ->orderBy('sort')->orderBy('name')->get();
+
+        return view('admin.golf-courses.index', compact('items', 'destinations', 'country'));
+    }
+
+    public function create()
+    {
+        return view('admin.golf-courses.form', $this->formData(new GolfCourse(['is_active' => true, 'sort' => (int) GolfCourse::max('sort') + 1])));
+    }
+
+    public function store(Request $request)
+    {
+        $course = new GolfCourse();
+        $this->save($request, $course);
+
+        return redirect()->route('admin.golf-courses.edit', $course)->with('status', 'Golf course added.');
+    }
+
+    public function edit(GolfCourse $golf_course)
+    {
+        return view('admin.golf-courses.form', $this->formData($golf_course));
+    }
+
+    public function update(Request $request, GolfCourse $golf_course)
+    {
+        $this->save($request, $golf_course);
+
+        return redirect()->route('admin.golf-courses.edit', $golf_course)->with('status', 'Golf course saved.');
+    }
+
+    public function destroy(GolfCourse $golf_course)
+    {
+        $golf_course->delete();
+
+        return redirect()->route('admin.golf-courses.index')->with('status', 'Golf course deleted.');
+    }
+
+    private function formData(GolfCourse $course): array
+    {
+        return [
+            'item' => $course,
+            'destinations' => ['' => 'None'] + Destination::orderBy('sort')->pluck('name', 'id')->all(),
+            'packages' => Package::orderBy('title')->pluck('title', 'id')->all(),
+            'packageIds' => $course->exists ? $course->packages()->pluck('packages.id')->all() : [],
+        ];
+    }
+
+    private function save(Request $request, GolfCourse $course): void
+    {
+        $this->stripBrandFromSeoTitle($request);
+        $rich = array_fill_keys(array_keys(GolfCourse::TABS), ['nullable', 'string', 'max:30000']);
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:150'],
+            'slug' => ['nullable', 'string', 'max:150'],
+            'destination_id' => ['nullable', 'exists:destinations,id'],
+            'region' => ['nullable', 'string', 'max:80'],
+            'founded' => ['nullable', 'string', 'max:120'],
+            'holes' => ['nullable', 'string', 'max:120'],
+            'par' => ['nullable', 'string', 'max:255'],
+            'length' => ['nullable', 'string', 'max:255'],
+            'summary' => ['nullable', 'string', 'max:500'],
+            'packages' => ['nullable', 'array'],
+            'packages.*' => ['integer', 'exists:packages,id'],
+            'sort' => ['nullable', 'integer', 'min:0'],
+            'seo_title' => ['nullable', 'string', 'max:70'],
+            'meta_description' => ['nullable', 'string', 'max:320'],
+        ] + $rich + $this->imageRules());
+
+        $course->fill([
+            'name' => $data['name'],
+            'slug' => $this->slug(GolfCourse::class, $data['slug'] ?? null, $data['name'], $course->id),
+            'destination_id' => $data['destination_id'] ?? null, 'region' => $data['region'] ?? null,
+            'founded' => $data['founded'] ?? null, 'holes' => $data['holes'] ?? null, 'par' => $data['par'] ?? null, 'length' => $data['length'] ?? null,
+            'summary' => $data['summary'] ?? null,
+            'sort' => $data['sort'] ?? 0, 'is_active' => $request->boolean('is_active'),
+            'image' => $this->handleImage($request, 'image', $course->image),
+            'seo_title' => $data['seo_title'] ?? null, 'meta_description' => $data['meta_description'] ?? null,
+        ] + collect(GolfCourse::TABS)->map(fn ($t, $col) => $this->clean($data[$col] ?? null))->all())->save();
+
+        $course->packages()->sync($data['packages'] ?? []);
+    }
+}

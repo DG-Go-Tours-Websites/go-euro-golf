@@ -1,0 +1,407 @@
+[
+    {
+        "slug": "geg-hero",
+        "type": "owner",
+        "title": "Frame of the home hero video (hero-links.mp4) used on goeurogolf.com",
+        "page": "https://goeurogolf.com/",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-reviews",
+        "type": "owner",
+        "title": "Frame of the reviews band video (european-golf-film-h264.mp4) used on goeurogolf.com",
+        "page": "https://goeurogolf.com/",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-why",
+        "type": "owner",
+        "title": "Discover-Unforgettable-Golf-Adventures-Across-Europe.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/09/Discover-Unforgettable-Golf-Adventures-Across-Europe.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-travel-band",
+        "type": "owner",
+        "title": "Untitled-design-3.jpg",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/05/Untitled-design-3.jpg",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-guide",
+        "type": "owner",
+        "title": "golf-club-ball-grass-golf-concept-1.png",
+        "page": "https://goeurogolf.com/wp-content/uploads/2024/01/golf-club-ball-grass-golf-concept-1.png",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-country-ireland",
+        "type": "owner",
+        "title": "ireland-6abb96669f654.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/02/ireland-6abb96669f654.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-country-scotland",
+        "type": "owner",
+        "title": "scotland-6abb966776a1c.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/02/scotland-6abb966776a1c.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-country-england",
+        "type": "owner",
+        "title": "england-6abb966679bd6.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/02/england-6abb966679bd6.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-country-wales",
+        "type": "owner",
+        "title": "wales-6abb9668458a1.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/02/wales-6abb9668458a1.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-country-portugal",
+        "type": "owner",
+        "title": "portugal-6abb966753d26.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/02/portugal-6abb966753d26.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-country-spain",
+        "type": "owner",
+        "title": "spain-6abb966828fa8.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/02/spain-6abb966828fa8.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-moment-ireland",
+        "type": "owner",
+        "title": "wild-atlantic-links-6abba5cf338f2.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/09/wild-atlantic-links-6abba5cf338f2.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-moment-scotland",
+        "type": "owner",
+        "title": "highland-golf-and-heritage-6abba5ce74093.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/09/highland-golf-and-heritage-6abba5ce74093.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-moment-england",
+        "type": "owner",
+        "title": "timeless-championship-courses-6abba5cf282d9.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/09/timeless-championship-courses-6abba5cf282d9.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-moment-wales",
+        "type": "owner",
+        "title": "coastal-fairways-and-castles-6abba5cdd0ae1.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/09/coastal-fairways-and-castles-6abba5cdd0ae1.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-moment-portugal",
+        "type": "owner",
+        "title": "algarve-golf-escapes-6abba5cdbcba8.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/09/algarve-golf-escapes-6abba5cdbcba8.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-moment-spain",
+        "type": "owner",
+        "title": "mediterraenan-golf-retreats-6abba5ce7d0b0.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/09/mediterraenan-golf-retreats-6abba5ce7d0b0.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-collection-old-course",
+        "type": "owner",
+        "title": "st-andrews-scotland-the-old-course-6abb8a822c493.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/09/st-andrews-scotland-the-old-course-6abb8a822c493.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-collection-royal-county-down",
+        "type": "owner",
+        "title": "newcastle-northern-ireland-royal-county-down-6abb8a815cfa9.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/09/newcastle-northern-ireland-royal-county-down-6abb8a815cfa9.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-collection-lahinch",
+        "type": "owner",
+        "title": "county-clare-ireland-lahinch-old-6abb8a808574b.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/09/county-clare-ireland-lahinch-old-6abb8a808574b.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-collection-glen",
+        "type": "owner",
+        "title": "theglen3.jpg",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/03/theglen3.jpg",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-collection-dunbar",
+        "type": "owner",
+        "title": "10th-Hole-Sheiling.jpg",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/03/10th-Hole-Sheiling.jpg",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-collection-cruden-bay",
+        "type": "owner",
+        "title": "cruden-bay-gallery-16-1.jpg",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/03/cruden-bay-gallery-16-1.jpg",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-page-hero",
+        "type": "owner",
+        "title": "bg-home.jpg",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/02/bg-home.jpg",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-country-hero",
+        "type": "owner",
+        "title": "gallery1.jpg",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/02/gallery1.jpg",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-country-why",
+        "type": "owner",
+        "title": "day-7-2.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/12/day-7-2.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-courses-hero",
+        "type": "owner",
+        "title": "Rectangle-3067.png",
+        "page": "https://goeurogolf.com/wp-content/uploads/2024/12/Rectangle-3067.png",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-courses-why",
+        "type": "owner",
+        "title": "Untitled-design-15.jpg",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/03/Untitled-design-15.jpg",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-about",
+        "type": "owner",
+        "title": "GEG-About-Us.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/09/GEG-About-Us.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-about-2",
+        "type": "owner",
+        "title": "estoril_golf_course_portugal5.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/04/estoril_golf_course_portugal5.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-dest-ireland",
+        "type": "owner",
+        "title": "1.jpg",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/11/1.jpg",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-dest-scotland",
+        "type": "owner",
+        "title": "Dundonald-2nd-8416-web-min.jpg",
+        "page": "https://goeurogolf.com/wp-content/uploads/2024/03/Dundonald-2nd-8416-web-min.jpg",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-dest-portugal",
+        "type": "owner",
+        "title": "day-3-2.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/12/day-3-2.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-dest-england",
+        "type": "owner",
+        "title": "ChatGPT-Image-Apr-28-2025-06_31_39-PM.png",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/04/ChatGPT-Image-Apr-28-2025-06_31_39-PM.png",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-dest-wales",
+        "type": "owner",
+        "title": "ChatGPT-Image-Apr-28-2025-05_52_23-PM.png",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/04/ChatGPT-Image-Apr-28-2025-05_52_23-PM.png",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-dest-spain",
+        "type": "owner",
+        "title": "day-9.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/12/day-9.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-menu-hero",
+        "type": "owner",
+        "title": "day-8-1.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/12/day-8-1.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-menu-north",
+        "type": "owner",
+        "title": "1.jpg",
+        "page": "https://goeurogolf.com/wp-content/uploads/2024/03/1.jpg",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-menu-britain",
+        "type": "owner",
+        "title": "Apr-28-2025-05_29_51-PM-1024x683.png",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/04/Apr-28-2025-05_29_51-PM-1024x683.png",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-menu-iberia",
+        "type": "owner",
+        "title": "day-2-son-gual-golf-course-699dbaf94f480.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/02/day-2-son-gual-golf-course-699dbaf94f480.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-menu-ireland",
+        "type": "owner",
+        "title": "Golf-courses-in-ireland-613.jpg",
+        "page": "https://goeurogolf.com/wp-content/uploads/2024/12/Golf-courses-in-ireland-613.jpg",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-menu-scotland",
+        "type": "owner",
+        "title": "scotland-links-DRV0heAw-1024x707.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/09/scotland-links-DRV0heAw-1024x707.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-menu-england",
+        "type": "owner",
+        "title": "home-1024x576.jpg",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/04/home-1024x576.jpg",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-menu-wales",
+        "type": "owner",
+        "title": "nordic-links-ChFFWMfk-1024x707.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/09/nordic-links-ChFFWMfk-1024x707.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-menu-spain",
+        "type": "owner",
+        "title": "spain-1024x683.png",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/02/spain-1024x683.png",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    }
+]

@@ -1,0 +1,688 @@
+{
+ "ireland": {
+  "url": "https://goeurogolf.com/ireland/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2026/02/gallery1.jpg",
+  "eyebrow": "IRELAND · LUXURY GOLF TRAVEL",
+  "h1": "Where Great Golf Meets the Wild Atlantic",
+  "intro": "Play Ireland’s legendary links, stay in exceptional surroundings, and experience the landscapes, hospitality, and character that make an Irish golf journey truly unforgettable.",
+  "ticker": [
+   "Tralee Golf Club",
+   "Waterville Golf Links",
+   "Old Head Golf Links",
+   "Ballybunion Golf Club",
+   "Doonbeg Golf Club",
+   "Lahinch Golf Club",
+   "Rosapenna Old Course",
+   "Ballyliffin Golf Club",
+   "Rosapenna St Patrick’s Links",
+   "Donegal Golf Club",
+   "County Sligo Golf Club",
+   "Enniscrone Golf Club",
+   "Tralee Golf Club",
+   "Waterville Golf Links",
+   "Old Head Golf Links"
+  ],
+  "packages": {
+   "eyebrow": "Play the extraordinary.",
+   "title": "Discover Ireland’s Finest Links"
+  },
+  "why": {
+   "eyebrow": "Why choose us",
+   "title": "EXPLORE THE MAGIC OF IRELAND GOLFING",
+   "text": "Scotland is the birthplace of golf, home to some of the world’s most iconic and challenging courses. From the windswept links along its dramatic coastline to the lush fairways of its historic inland courses, every round in Scotland offers a perfect blend of stunning scenery and golfing tradition.",
+   "points": [
+    "World-Class Courses",
+    "Tailor-Made Journeys",
+    "Premium Accommodation",
+    "Seamless Planning",
+    "Exceptional Experiences",
+    "Personalised Service"
+   ],
+   "image": "https://goeurogolf.com/wp-content/uploads/2025/12/day-7-2.webp"
+  },
+  "courses": null,
+  "tiles": []
+ },
+ "scotland": {
+  "url": "https://goeurogolf.com/scotland/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2026/02/gallery1.jpg",
+  "eyebrow": "SCOTLAND · LUXURY GOLF TRAVEL",
+  "h1": "Where Legendary Golf Meets Scottish Highlands",
+  "intro": "Play Scotland’s iconic links, discover historic courses, stay in exceptional surroundings, and experience the landscapes, heritage, and character that define an unforgettable Scottish golf journey.",
+  "ticker": [
+   "Royal Dornoch Golf Club",
+   "Trump Turnberry",
+   "Kingsbarns Golf Links",
+   "Castle Stuart Golf Links",
+   "Carnoustie Golf Links",
+   "St Andrews Old Course",
+   "North Berwick Golf Club",
+   "Gleneagles",
+   "Machrihanish Golf Club",
+   "Cruden Bay Golf Club",
+   "Royal Troon Golf Club",
+   "Prestwick Golf Club",
+   "Royal Dornoch Golf Club",
+   "Kingsbarns Golf Links",
+   "St Andrews Old Course"
+  ],
+  "packages": {
+   "eyebrow": "Play the extraordinary.",
+   "title": "Discover Scotland's Finest Links"
+  },
+  "why": {
+   "eyebrow": "Why choose us",
+   "title": "EXPLORE THE MAGIC OF SCOTTISH GOLF",
+   "text": "Scotland is the home of golf, where centuries of tradition meet some of the world’s most legendary courses. From dramatic coastal links and historic fairways to the rugged beauty of the Highlands, every round offers an exceptional combination of character, challenge, and unforgettable scenery.",
+   "points": [
+    "World-Class Links & Courses",
+    "Tailor-Made Journeys",
+    "Premium Accommodation",
+    "Seamless Planning",
+    "Exceptional Experiences",
+    "Personalised Service"
+   ],
+   "image": "https://goeurogolf.com/wp-content/uploads/2025/12/day-7-2.webp"
+  },
+  "courses": null,
+  "tiles": []
+ },
+ "england": {
+  "url": "https://goeurogolf.com/england/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2026/02/gallery1.jpg",
+  "eyebrow": "ENGLAND · LUXURY GOLF TRAVEL",
+  "h1": "Where Championship Golf Meets English Countryside",
+  "intro": "Play England’s legendary courses, discover historic clubs, stay in exceptional surroundings, and experience the landscapes, heritage, and hospitality that make an English golf journey truly unforgettable.",
+  "ticker": [
+   "Royal Birkdale Golf Club",
+   "Royal St George’s",
+   "Royal Lytham & St Annes",
+   "Wentworth Club",
+   "Sunningdale Golf Club",
+   "St Enodoc Golf Club",
+   "Woodhall Spa Golf Club",
+   "Walton Heath Golf Club",
+   "Hankley Common Golf Club",
+   "Royal Liverpool Golf Club",
+   "Saunton Golf Club",
+   "Ganton Golf Club",
+   "Royal Birkdale Golf Club",
+   "Royal St George’s",
+   "Wentworth Club"
+  ],
+  "packages": {
+   "eyebrow": "Play the extraordinary.",
+   "title": "Discover England’s Finest Links"
+  },
+  "why": {
+   "eyebrow": "Why choose us",
+   "title": "EXPLORE THE MAGIC OF ENGLISH GOLF",
+   "text": "England offers an extraordinary mix of championship links, historic clubs, and beautifully crafted inland courses. From the dramatic shores of the English coast to the timeless fairways of the countryside, every round reveals a different side of England’s rich golfing heritage, complemented by exceptional accommodation and distinctive local experiences.",
+   "points": [
+    "World-Class Courses",
+    "Tailor-Made Journeys",
+    "Premium Accommodation",
+    "Seamless Planning",
+    "Exceptional Experiences",
+    "Personalised Service"
+   ],
+   "image": "https://goeurogolf.com/wp-content/uploads/2025/12/day-7-2.webp"
+  },
+  "courses": null,
+  "tiles": []
+ },
+ "wales": {
+  "url": "https://goeurogolf.com/wales/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2026/02/gallery1.jpg",
+  "eyebrow": "WALES · LUXURY GOLF TRAVEL",
+  "h1": "Where Wild Landscapes Meet World-Class Golf",
+  "intro": "Play Wales’ spectacular courses, discover dramatic coastal links, stay in exceptional surroundings, and experience the landscapes, heritage, and character that make a Welsh golf journey truly unforgettable.",
+  "ticker": [
+   "Royal Porthcawl Golf Club",
+   "Aberdovey Golf Club",
+   "Southerndown Golf Club",
+   "Royal St David’s Golf Club",
+   "Tenby Golf Club",
+   "Machynys Peninsula Golf Club",
+   "Celtic Manor Resort",
+   "Nefyn & District Golf Club",
+   "Conwy Golf Club",
+   "Pyle & Kenfig Golf Club",
+   "Cardiff Golf Club",
+   "Vale Resort",
+   "Royal Porthcawl Golf Club",
+   "Aberdovey Golf Club",
+   "Royal St David’s Golf Club"
+  ],
+  "packages": {
+   "eyebrow": "Play the extraordinary.",
+   "title": "Discover Wales' Finest Links"
+  },
+  "why": {
+   "eyebrow": "Why choose us",
+   "title": "EXPLORE THE MAGIC OF WELSH GOLFING",
+   "text": "Wales combines rugged coastal landscapes, historic golf clubs, and championship-standard courses into an experience unlike anywhere else in Britain. From windswept links overlooking the Irish Sea to spectacular inland courses surrounded by mountains and countryside, every round offers a distinctive blend of challenge, scenery, and Welsh character.",
+   "points": [
+    "World-Class Courses",
+    "Tailor-Made Journeys",
+    "Premium Accommodation",
+    "Seamless Planning",
+    "Exceptional Experiences",
+    "Personalised Service"
+   ],
+   "image": "https://goeurogolf.com/wp-content/uploads/2025/12/day-7-2.webp"
+  },
+  "courses": null,
+  "tiles": []
+ },
+ "portugal": {
+  "url": "https://goeurogolf.com/portugal/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2026/02/gallery1.jpg",
+  "eyebrow": "PORTUGAL · LUXURY GOLF TRAVEL",
+  "h1": "Where Ocean Views Meet Exceptional Golf",
+  "intro": "Play Portugal’s renowned courses, enjoy sun-drenched fairways, stay in exceptional resorts, and experience the coastline, culture, cuisine, and relaxed sophistication that make a Portuguese golf journey truly unforgettable.",
+  "ticker": [
+   "Monte Rei Golf & Country Club",
+   "Quinta do Lago South",
+   "Quinta do Lago North",
+   "Vale do Lobo Royal",
+   "Vale do Lobo Ocean",
+   "Dom Pedro Victoria",
+   "West Cliffs Golf Links",
+   "Praia D’El Rey Golf",
+   "Oitavos Dunes",
+   "Palmares Golf",
+   "Amendoeira Golf Resort",
+   "San Lorenzo Golf Course",
+   "Monte Rei Golf & Country Club",
+   "Quinta do Lago South",
+   "West Cliffs Golf Links"
+  ],
+  "packages": {
+   "eyebrow": "Play the extraordinary.",
+   "title": "Discover Portugal's Finest Links"
+  },
+  "why": {
+   "eyebrow": "Why choose us",
+   "title": "EXPLORE THE MAGIC OF PORTUGUESE GOLF",
+   "text": "Portugal brings together exceptional golf, spectacular Atlantic coastlines, and some of Europe’s most sought-after resorts. From the sun-soaked fairways of the Algarve to the dramatic links of the Silver Coast, every round combines outstanding course design with beautiful surroundings, refined hospitality, and the relaxed character of Portugal.",
+   "points": [
+    "World-Class Courses",
+    "Tailor-Made Journeys",
+    "Luxury Golf Resorts",
+    "Seamless Planning",
+    "Exceptional Experiences",
+    "Personalised Service"
+   ],
+   "image": "https://goeurogolf.com/wp-content/uploads/2025/12/day-7-2.webp"
+  },
+  "courses": null,
+  "tiles": []
+ },
+ "spain": {
+  "url": "https://goeurogolf.com/spain/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2026/02/gallery1.jpg",
+  "eyebrow": "SPAIN · LUXURY GOLF TRAVEL",
+  "h1": "Where Mediterranean Living Meets World-Class Golf",
+  "intro": "Play Spain’s finest courses, enjoy spectacular Mediterranean landscapes, stay in exceptional resorts, and experience the culture, cuisine, and effortless sophistication that make a Spanish golf journey truly unforgettable.",
+  "ticker": [
+   "Valderrama Golf Club",
+   "Finca Cortesin",
+   "Real Club Valderrama",
+   "La Reserva Club",
+   "Real Club de Sotogrande",
+   "Camiral Golf & Wellness",
+   "PGA Catalunya Stadium Course",
+   "Real Club de Golf El Prat",
+   "La Zagaleta Golf Club",
+   "Montecastillo Golf",
+   "Real Club Sevilla Golf",
+   "Las Colinas Golf & Country Club",
+   "Valderrama Golf Club",
+   "Finca Cortesin",
+   "La Reserva Club"
+  ],
+  "packages": {
+   "eyebrow": "Play the extraordinary.",
+   "title": "Discover Spain’s Finest Links"
+  },
+  "why": {
+   "eyebrow": "Why choose us",
+   "title": "EXPLORE THE MAGIC OF SPANISH GOLF",
+   "text": "Spain combines exceptional golf with year-round sunshine, beautiful coastlines, and a rich cultural heritage. From the prestigious courses of the Costa del Sol to the refined resorts of Catalonia and the Mediterranean, every round offers a distinctive blend of championship golf, stunning surroundings, and exceptional Spanish hospitality.Scotland is the birthplace of golf, home to some of the world’s most iconic and challenging courses. From the windswept links along its dramatic coastline to the lush fairways of its historic inland courses, every round in Scotland offers a perfect blend of stunning scenery and golfing tradition.",
+   "points": [
+    "World-Class Courses",
+    "Tailor-Made Journeys",
+    "Luxury Golf Resorts",
+    "Seamless Planning",
+    "Exceptional Experiences",
+    "Personalised Service"
+   ],
+   "image": "https://goeurogolf.com/wp-content/uploads/2025/12/day-7-2.webp"
+  },
+  "courses": null,
+  "tiles": []
+ },
+ "italy": {
+  "url": "https://goeurogolf.com/italy/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2024/03/haeder-6ab37741ad4ca.webp",
+  "eyebrow": null,
+  "h1": null,
+  "intro": null,
+  "ticker": [],
+  "packages": null,
+  "why": null,
+  "courses": null,
+  "tiles": []
+ },
+ "south-africa": {
+  "url": "https://goeurogolf.com/south-africa/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2024/03/haeder-6ab37741ad4ca.webp",
+  "eyebrow": null,
+  "h1": null,
+  "intro": null,
+  "ticker": [],
+  "packages": null,
+  "why": null,
+  "courses": null,
+  "tiles": []
+ },
+ "destinations": {
+  "url": "https://goeurogolf.com/destinations/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2026/02/bg-home.jpg",
+  "eyebrow": "Excellent • 512+ Reviews on Google",
+  "h1": "Embark on a European Golfing Adventure with GoEuroGolf",
+  "intro": "Tee off across Europe with journeys designed for golfers who expect more. Play iconic courses—from Scotland’s legendary links to Spain’s sun-soaked fairways—seamlessly tailored into one unforgettable experience.",
+  "ticker": [],
+  "packages": null,
+  "why": null,
+  "courses": null,
+  "tiles": [
+   {
+    "slug": "ireland",
+    "title": "Ireland",
+    "eyebrow": null,
+    "text": null,
+    "image": "https://goeurogolf.com/wp-content/uploads/2025/11/1.jpg"
+   },
+   {
+    "slug": "scotland",
+    "title": "Scotland",
+    "eyebrow": null,
+    "text": null,
+    "image": "https://goeurogolf.com/wp-content/uploads/2024/03/Dundonald-2nd-8416-web-min.jpg"
+   },
+   {
+    "slug": "portugal",
+    "title": "Portugal",
+    "eyebrow": null,
+    "text": null,
+    "image": "https://goeurogolf.com/wp-content/uploads/2025/12/day-3-2.webp"
+   },
+   {
+    "slug": "england",
+    "title": "England",
+    "eyebrow": null,
+    "text": null,
+    "image": "https://goeurogolf.com/wp-content/uploads/2025/04/ChatGPT-Image-Apr-28-2025-06_31_39-PM.png"
+   },
+   {
+    "slug": "wales",
+    "title": "Wales",
+    "eyebrow": null,
+    "text": null,
+    "image": "https://goeurogolf.com/wp-content/uploads/2025/04/ChatGPT-Image-Apr-28-2025-05_52_23-PM.png"
+   },
+   {
+    "slug": "spain",
+    "title": "Spain",
+    "eyebrow": null,
+    "text": null,
+    "image": "https://goeurogolf.com/wp-content/uploads/2025/12/day-9.webp"
+   }
+  ]
+ },
+ "golf-courses": {
+  "url": "https://goeurogolf.com/golf-courses/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2024/12/Rectangle-3067.png",
+  "eyebrow": "Play. Discover. Belong.",
+  "h1": "Europe’s Most Exceptional Golf Courses",
+  "intro": "Experience Scotland at its finest, from legendary links and historic fairways to dramatic coastlines, refined hospitality, and the timeless traditions that have shaped the game of golf.",
+  "ticker": [
+   "St Andrews Old Course",
+   "Royal Dornoch Golf Club",
+   "Carnoustie Golf Links",
+   "Muirfield",
+   "Royal Troon Golf Club",
+   "Turnberry Ailsa",
+   "Kingsbarns Golf Links",
+   "North Berwick Golf Club",
+   "Gullane Golf Club",
+   "Castle Stuart Golf Links",
+   "Cruden Bay Golf Club",
+   "Royal Aberdeen Golf Club",
+   "St Andrews New Course",
+   "Prestwick Golf Club",
+   "St Andrews Old Course"
+  ],
+  "packages": null,
+  "why": null,
+  "courses": null,
+  "tiles": [
+   {
+    "slug": "ireland-golf-courses",
+    "title": "Ireland Golf Courses",
+    "eyebrow": "Wild Coastal Golf",
+    "text": null,
+    "image": "https://goeurogolf.com/wp-content/uploads/2026/09/st-andrews-scotland-the-old-course-6abb8a822c493.webp"
+   },
+   {
+    "slug": "scotland-golf-courses",
+    "title": "Scotland Golf Courses",
+    "eyebrow": "The Home of Golf",
+    "text": null,
+    "image": "https://goeurogolf.com/wp-content/uploads/2026/09/newcastle-northern-ireland-royal-county-down-6abb8a815cfa9.webp"
+   },
+   {
+    "slug": "england-golf-courses",
+    "title": "England Golf Courses",
+    "eyebrow": "Classic Championship Links",
+    "text": null,
+    "image": "https://goeurogolf.com/wp-content/uploads/2026/09/county-clare-ireland-lahinch-old-6abb8a808574b.webp"
+   },
+   {
+    "slug": "wales-golf-courses",
+    "title": "Wales Golf Courses",
+    "eyebrow": "Rugged Coastal Golf",
+    "text": null,
+    "image": "https://goeurogolf.com/wp-content/uploads/2025/03/theglen3.jpg"
+   },
+   {
+    "slug": "portugal-golf-courses",
+    "title": "Portugal Golf Courses",
+    "eyebrow": "Sun-Drenched Fairways",
+    "text": null,
+    "image": "https://goeurogolf.com/wp-content/uploads/2025/03/10th-Hole-Sheiling.jpg"
+   },
+   {
+    "slug": "spain-golf-courses",
+    "title": "Spain Golf Courses",
+    "eyebrow": "Mediterranean Championship Golf",
+    "text": null,
+    "image": "https://goeurogolf.com/wp-content/uploads/2025/03/cruden-bay-gallery-16-1.jpg"
+   }
+  ]
+ },
+ "ireland-golf-courses": {
+  "url": "https://goeurogolf.com/ireland-golf-courses/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2026/02/ireland-6abb96669f654.webp",
+  "eyebrow": "Ireland · LUXURY GOLF TRAVEL",
+  "h1": "Where Great Golf Meets the Wild Atlantic Coast",
+  "intro": "Play Ireland’s legendary links, stay in exceptional surroundings, and discover dramatic coastlines, timeless traditions, and renowned Irish hospitality on a golf journey crafted around you.",
+  "ticker": [
+   "Old Head Golf Links",
+   "Ballybunion Golf Club",
+   "Waterville Golf Links",
+   "Tralee Golf Club",
+   "Lahinch Golf Club",
+   "Doonbeg Golf Club",
+   "Rosapenna Old Tom Morris Links",
+   "Rosapenna St Patrick’s Links",
+   "Ballyliffin Glashedy Links",
+   "Ballyliffin Old Course",
+   "County Sligo Golf Club",
+   "Enniscrone Golf Club",
+   "Portmarnock Golf Club",
+   "The European Club",
+   "Mount Juliet Estate",
+   "The K Club"
+  ],
+  "packages": null,
+  "why": {
+   "eyebrow": "IRELAND'S FINEST",
+   "title": "DISCOVER IRELAND'S FINEST GOLF COURSES",
+   "text": "Ireland is home to some of the world’s most celebrated links courses, where dramatic landscapes, Atlantic winds, and centuries of golfing tradition come together. From rugged coastal fairways to refined country estates, every round offers an unforgettable sense of place.",
+   "points": [
+    "World-Class Courses",
+    "Tailor-Made Journeys",
+    "Premium Accommodation",
+    "Seamless Planning",
+    "Exceptional Experiences",
+    "Personalised Service"
+   ],
+   "image": "https://goeurogolf.com/wp-content/uploads/2025/03/Untitled-design-15.jpg"
+  },
+  "courses": {
+   "eyebrow": "Play somewhere extraordinary.",
+   "title": "IRELAND GOLF COURSES",
+   "text": "Ireland is a golfer’s paradise, combining spectacular coastal landscapes, legendary links, and a rich tradition of hospitality. From the dramatic cliffs of Old Head to the championship fairways of Ballybunion and Royal County Down, Ireland offers an exceptional golfing experience shaped by the land, the sea, and the spirit of the game."
+  },
+  "tiles": []
+ },
+ "scotland-golf-courses": {
+  "url": "https://goeurogolf.com/scotland-golf-courses/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2024/12/Rectangle-3067.png",
+  "eyebrow": "Scotland · LUXURY GOLF TRAVEL",
+  "h1": "Where Great Golf Meets the Scottish Highlands",
+  "intro": "Play Scotland’s legendary links, stay in exceptional surroundings, and experience the dramatic landscapes, timeless traditions, and renowned hospitality that make a Scottish golf journey truly unforgettable.",
+  "ticker": [
+   "Fortrose & Rosemarkie Golf Club",
+   "Machrihanish Golf Club",
+   "Southerness Golf Club",
+   "Brora Golf Club",
+   "Glen Golf Club, North Berwick",
+   "Murcar Links Golf Club",
+   "Balcomie Links, Crail Golfing Society",
+   "Dunbar Golf Club",
+   "Royal Aberdeen Golf Club (Balgownie Course)",
+   "Cruden Bay Golf Club",
+   "Prestwick Golf Club",
+   "North Berwick Golf Club (West Links)",
+   "Kingsbarns Golf Links",
+   "Carnoustie Golf Links Championship Course",
+   "Royal Dornoch Golf Club",
+   "The Old Course at St Andrews"
+  ],
+  "packages": null,
+  "why": {
+   "eyebrow": "SCOTLAND'S FINEST",
+   "title": "DISCOVER SCOTLAND'S FINEST GOLF COURSES",
+   "text": "Scotland is the birthplace of golf, home to some of the world’s most iconic and challenging courses. From the windswept links along its dramatic coastline to the lush fairways of its historic inland courses, every round in Scotland offers a perfect blend of stunning scenery and golfing tradition.",
+   "points": [
+    "World-Class Courses",
+    "Tailor-Made Journeys",
+    "Premium Accommodation",
+    "Seamless Planning",
+    "Exceptional Experiences",
+    "Personalised Service"
+   ],
+   "image": "https://goeurogolf.com/wp-content/uploads/2025/03/Untitled-design-15.jpg"
+  },
+  "courses": {
+   "eyebrow": "Play somewhere extraordinary.",
+   "title": "SCOTLAND GOLF COURSES",
+   "text": "Scotland is a golfer’s paradise, blending rich history, breathtaking landscapes, and some of the world’s most iconic courses. From the legendary links of St. Andrews to hidden gems along the rugged coastline, Scotland offers an unparalleled golfing experience for players of all levels."
+  },
+  "tiles": []
+ },
+ "england-golf-courses": {
+  "url": "https://goeurogolf.com/england-golf-courses/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2026/02/ireland-6abb96669f654.webp",
+  "eyebrow": "England · LUXURY GOLF TRAVEL",
+  "h1": "Where Great Golf Meets English Tradition",
+  "intro": "Play England’s most distinguished courses, stay in exceptional surroundings, and experience the heritage, character, and refined hospitality that define an unforgettable English golf journey.",
+  "ticker": [
+   "Royal St George’s Golf Club",
+   "Royal Birkdale Golf Club",
+   "Royal Lytham & St Annes Golf Club",
+   "Sunningdale Golf Club",
+   "Wentworth Club",
+   "Walton Heath Golf Club",
+   "St Enodoc Golf Club",
+   "Saunton Golf Club",
+   "Woodhall Spa Golf Club",
+   "Ganton Golf Club",
+   "Formby Golf Club",
+   "Hillside Golf Club",
+   "Woburn Golf Club",
+   "Silloth on Solway Golf Club",
+   "Royal Liverpool Golf Club",
+   "Prince’s Golf Club"
+  ],
+  "packages": null,
+  "why": {
+   "eyebrow": "ENGLAND'S FINEST",
+   "title": "DISCOVER ENGLAND'S FINEST GOLF COURSES",
+   "text": "England offers an extraordinary variety of golf, from historic seaside links and windswept coastal courses to immaculate heathland and prestigious inland clubs. Rich in tradition and character, every round reveals a different side of England’s golfing heritage.",
+   "points": [
+    "World-Class Courses",
+    "Tailor-Made Journeys",
+    "Premium Accommodation",
+    "Seamless Planning",
+    "Exceptional Experiences",
+    "Personalised Service"
+   ],
+   "image": "https://goeurogolf.com/wp-content/uploads/2025/03/Untitled-design-15.jpg"
+  },
+  "courses": {
+   "eyebrow": "Play somewhere extraordinary.",
+   "title": "ENGLAND GOLF COURSES",
+   "text": "England is home to some of the world’s most revered golf courses, where centuries of tradition meet exceptional landscapes and championship-level design. From the classic links of Royal Birkdale and Royal St George’s to the timeless heathlands of Sunningdale and Walton Heath, England offers a sophisticated golfing journey shaped by history, character, and the game itself."
+  },
+  "tiles": []
+ },
+ "wales-golf-courses": {
+  "url": "https://goeurogolf.com/wales-golf-courses/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2026/02/wales-6abb9668458a1.webp",
+  "eyebrow": "Wales · LUXURY GOLF TRAVEL",
+  "h1": "Where Great Golf Meets the Welsh Coast",
+  "intro": "Play Wales’ finest courses, stay in exceptional surroundings, and discover dramatic coastlines, rolling landscapes, historic links, and the distinctive character that makes a Welsh golf journey truly unforgettable.",
+  "ticker": [
+   "Royal Porthcawl Golf Club",
+   "Celtic Manor Resort",
+   "Aberdovey Golf Club",
+   "Pennard Golf Club",
+   "Nefyn & District Golf Club",
+   "Pyle & Kenfig Golf Club",
+   "Royal St David’s Golf Club",
+   "Tenby Golf Club",
+   "Conwy Golf Club",
+   "Southerndown Golf Club",
+   "The Vale Resort",
+   "Machynys Peninsula Golf & Country Club"
+  ],
+  "packages": null,
+  "why": {
+   "eyebrow": "WALES' FINEST",
+   "title": "DISCOVER WALES' FINEST GOLF COURSES",
+   "text": "Wales offers a remarkable blend of championship golf, rugged coastal scenery, and timeless golfing tradition. From dramatic links overlooking Cardigan Bay to acclaimed championship venues, every round reveals the natural beauty and character of the Welsh landscape.",
+   "points": [
+    "World-Class Courses",
+    "Tailor-Made Journeys",
+    "Premium Accommodation",
+    "Seamless Planning",
+    "Exceptional Experiences",
+    "Personalised Service"
+   ],
+   "image": "https://goeurogolf.com/wp-content/uploads/2026/02/wales-6abb9668458a1.webp"
+  },
+  "courses": {
+   "eyebrow": "Play somewhere extraordinary.",
+   "title": "WALES GOLF COURSES",
+   "text": "Wales is a destination for golfers who appreciate character, scenery, and courses shaped by the land. From the celebrated links of Royal Porthcawl and Royal St David’s to spectacular coastal layouts and championship venues, Wales delivers an exceptional golf experience where rugged landscapes and rich tradition come together."
+  },
+  "tiles": []
+ },
+ "portugal-golf-courses": {
+  "url": "https://goeurogolf.com/portugal-golf-courses/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2026/02/portugal-6abb966753d26.webp",
+  "eyebrow": "Portugal · LUXURY GOLF TRAVEL",
+  "h1": "Where Great Golf Meets the Atlantic Sun",
+  "intro": "Play Portugal’s finest courses, stay in exceptional surroundings, and experience sun-drenched fairways, dramatic coastlines, elegant resorts, and the effortless hospitality that makes Portugal an exceptional golf destination.",
+  "ticker": [
+   "Monte Rei Golf & Country Club",
+   "Quinta do Lago South Course",
+   "Quinta do Lago North Course",
+   "Vale do Lobo Royal Course",
+   "Vale do Lobo Ocean Course",
+   "Dom Pedro Victoria Golf Course",
+   "Oitavos Dunes",
+   "West Cliffs Golf Links",
+   "Praia D’El Rey Golf & Beach Resort",
+   "Troia Golf",
+   "Palmares Ocean Living & Golf",
+   "Penha Longa Resort",
+   "Amendoeira Golf Resort",
+   "Espiche Golf",
+   "Quinta da Ria",
+   "Quinta da Marinha"
+  ],
+  "packages": null,
+  "why": {
+   "eyebrow": "PORTUGAL'S FINEST",
+   "title": "DISCOVER PORTUGAL'S FINEST GOLF COURSES",
+   "text": "Portugal combines exceptional golf with a remarkable sense of place. From the Atlantic coastline of the Algarve to the elegant estates and pine-framed fairways of the Lisbon region, every round is complemented by sunshine, refined hospitality, and beautiful surroundings.",
+   "points": [
+    "World-Class Courses",
+    "Tailor-Made Journeys",
+    "Premium Accommodation",
+    "Seamless Planning",
+    "Exceptional Experiences",
+    "Personalised Service"
+   ],
+   "image": "https://goeurogolf.com/wp-content/uploads/2025/03/Untitled-design-15.jpg"
+  },
+  "courses": {
+   "eyebrow": "Play somewhere extraordinary.",
+   "title": "PORTUGAL GOLF COURSES",
+   "text": "Portugal offers an exceptional blend of championship golf, coastal beauty, and understated luxury. From the dramatic dunes of West Cliffs and Oitavos Dunes to the acclaimed courses of Quinta do Lago and Monte Rei, Portugal delivers a sophisticated golf experience shaped by Atlantic landscapes, exceptional design, and year-round appeal."
+  },
+  "tiles": []
+ },
+ "spain-golf-courses": {
+  "url": "https://goeurogolf.com/spain-golf-courses/",
+  "hero": "https://goeurogolf.com/wp-content/uploads/2026/02/spain-6abb966828fa8.webp",
+  "eyebrow": "Spain · LUXURY GOLF TRAVEL",
+  "h1": "Where Great Golf Meets the Mediterranean Sun",
+  "intro": "Play Spain’s finest courses, stay in exceptional surroundings, and experience sun-filled fairways, dramatic coastlines, elegant resorts, and the distinctive culture that makes a Spanish golf journey truly unforgettable.",
+  "ticker": [
+   "Real Club Valderrama",
+   "Finca Cortesin Golf Club",
+   "Sotogrande Golf Club",
+   "La Reserva Club",
+   "PGA Catalunya Resort",
+   "Camiral Golf & Wellness",
+   "Real Club de Golf El Prat",
+   "Real Club de Golf Sotogrande",
+   "La Zagaleta Golf Club",
+   "Marbella Club Golf Resort",
+   "Las Colinas Golf & Country Club",
+   "La Cala Resort",
+   "Alcaidesa Links Golf Resort",
+   "Montecastillo Golf Resort",
+   "Parador de El Saler",
+   "Abama Golf"
+  ],
+  "packages": null,
+  "why": {
+   "eyebrow": "SPAIN'S FINEST",
+   "title": "DISCOVER SPAIN'S FINEST GOLF COURSES",
+   "text": "Spain offers an exceptional combination of championship golf, Mediterranean landscapes, and refined hospitality. From the prestigious courses of Andalucía to the spectacular fairways of the Costa Brava and Valencia, every round is complemented by sunshine, distinctive scenery, and a rich European heritage.",
+   "points": [
+    "World-Class Courses",
+    "Tailor-Made Journeys",
+    "Premium Accommodation",
+    "Seamless Planning",
+    "Exceptional Experiences",
+    "Personalised Service"
+   ],
+   "image": "https://goeurogolf.com/wp-content/uploads/2026/02/spain.png"
+  },
+  "courses": {
+   "eyebrow": "Play somewhere extraordinary.",
+   "title": "SPAIN GOLF COURSES",
+   "text": "Spain is a destination where exceptional golf meets Mediterranean living. From the legendary fairways of Valderrama and Finca Cortesin to the dramatic landscapes of PGA Catalunya and the Costa del Sol, Spain offers a sophisticated golf experience defined by world-class courses, beautiful surroundings, and effortless European luxury."
+  },
+  "tiles": []
+ }
+}

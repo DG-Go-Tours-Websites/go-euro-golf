@@ -24,10 +24,10 @@
         <div class="relative mt-6 grid">
             @foreach($reviews as $k => $r)
                 <figure class="col-start-1 row-start-1 transition-opacity duration-700" x-show="i === {{ $k }}" x-transition.opacity @if($k) x-cloak @endif>
-                    <blockquote class="font-display text-lg leading-relaxed sm:text-2xl">&ldquo;{{ $r->quote }}&rdquo;</blockquote>
+                    <blockquote class="font-display text-lg font-semibold leading-relaxed sm:text-xl">&ldquo;{{ $r->quote }}&rdquo;</blockquote>
                     <figcaption class="mt-6 inline-flex items-center gap-3 text-left">
                         <span class="grid size-10 place-items-center rounded-full bg-[#2e4a35] font-display text-white" aria-hidden="true">{{ mb_substr($r->name, 0, 1) }}</span>
-                        <span><span class="block text-sm font-medium">{{ $r->name }}</span>@if($r->source)<span class="block text-xs text-white/70">{{ $r->source }}</span>@endif</span>
+                        <span><span class="block text-base font-normal">{{ $r->name }}</span>@if($r->source)<span class="block text-xs text-white/70">{{ $r->source }}</span>@endif</span>
                     </figcaption>
                 </figure>
             @endforeach

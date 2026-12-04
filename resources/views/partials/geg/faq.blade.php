@@ -3,7 +3,7 @@
 @if(($faqs ?? collect())->isNotEmpty())
 <section class="home-sec bg-brand-mist py-16" aria-labelledby="faq-title">
     <div class="container-x max-w-3xl">
-        @include('partials.geg.heading', ['eyebrow' => 'Private golf travel', 'title' => $title ?? 'Frequently Asked', 'accent' => isset($title) ? null : 'Questions', 'id' => 'faq-title',
+        @include('partials.geg.heading', ['size' => 54, 'textSize' => 17, 'hw' => 611, 'dw' => 611, 'eyebrow' => 'Private golf travel', 'title' => $title ?? 'Frequently Asked', 'accent' => isset($title) ? null : 'Questions', 'id' => 'faq-title',
             'text' => $intro ?? 'Everything you need to know about our tailored golf tour quote comparison service.'])
         <div class="mt-10 space-y-3">
             @foreach($faqs as $f)<x-faq-item :question="$f->question">{!! str_contains($f->answer, "<") ? \App\Support\Html::clean($f->answer) : e($f->answer) !!}</x-faq-item>@endforeach

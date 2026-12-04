@@ -6,7 +6,7 @@
     [$heroTitle, $heroAccent] = \App\Support\Text::accent($hero['title'] ?? 'Trusted by Golfers. Remembered for the Experience.', 3);
     $count = $site['google_reviews_count'] ?? '';
 @endphp
-@extends('layouts.inner', ['heroTitle' => $heroTitle, 'heroAccent' => $heroAccent, 'heroText' => $hero['text'] ?? 'Discover what our guests have to say about their GoEuroGolf experience — from exceptional courses and destinations to seamless, personalised service.'])
+@extends('layouts.inner', ['heroTitleSize' => 51, 'heroTitle' => $heroTitle, 'heroAccent' => $heroAccent, 'heroText' => $hero['text'] ?? 'Discover what our guests have to say about their GoEuroGolf experience — from exceptional courses and destinations to seamless, personalised service.'])
 
 @section('main')
     @if(($site['google_rating_enabled'] ?? '0') === '1' && ($site['google_rating'] ?? ''))
@@ -20,10 +20,10 @@
             @foreach($testimonials as $t)
                 <li class="flex flex-col border border-gray-200 bg-brand-sky-light p-6">
                     <x-icon name="quote" class="size-8 text-brand-gold-dark"/>
-                    <blockquote class="mt-3 flex-1 text-[0.95rem] leading-relaxed text-ink">&ldquo;{{ $t->quote }}&rdquo;</blockquote>
+                    <blockquote class="mt-3 flex-1 text-base font-light italic leading-relaxed text-[#626d84]">&ldquo;{{ $t->quote }}&rdquo;</blockquote>
                     <p class="mt-5 flex items-center gap-3">
                         <span class="grid size-10 place-items-center rounded-full bg-brand-navy font-display text-white" aria-hidden="true">{{ mb_substr($t->name, 0, 1) }}</span>
-                        <span><span class="block font-medium">{{ $t->name }}</span>@if($t->source)<span class="block text-xs text-ink-soft">{{ $t->source }}</span>@endif</span>
+                        <span><span class="block font-medium text-brand-navy-dark">{{ $t->name }}</span>@if($t->source)<span class="block text-xs text-ink-soft">{{ $t->source }}</span>@endif</span>
                     </p>
                 </li>
             @endforeach

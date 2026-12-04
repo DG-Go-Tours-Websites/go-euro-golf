@@ -38,7 +38,7 @@
     @endif
     <input type="hidden" name="page_url" value="{{ url()->full() }}">
     @if($quiz)
-        <template x-for="(value, key) in answers" :key="key"><input type="hidden" :name="'quiz[' + key + ']'" :value="value"></template>
+        <template x-for="(value, key) in sent" :key="key"><input type="hidden" :name="'quiz[' + key + ']'" :value="value"></template>
     @endif
 
     {{-- Honeypot: real people never see or fill this --}}

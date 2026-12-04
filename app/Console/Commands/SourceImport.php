@@ -33,7 +33,7 @@ use Illuminate\Support\Str;
 class SourceImport extends Command
 {
     protected $signature = 'source:import
-        {--only= : Comma list of parts: destinations,packages,courses,pages,hubs,posts}
+        {--only= : Comma list of parts: destinations,packages,courses,course-cards,pages,hubs,posts}
         {--refresh : Overwrite rows that already exist}
         {--no-images : Do not download photos (rows are imported without them)}
         {--limit= : At most this many packages and courses per country (used by the test seed)}';
@@ -94,6 +94,7 @@ class SourceImport extends Command
             $run('destinations') && $this->destinations();
             $run('packages') && $this->packages();
             $run('courses') && $this->courses();
+            $run('course-cards') && $this->courseCards();
             $run('pages') && $this->pages();
             $run('landings') && $this->landings();
             $run('hubs') && $this->hubs();
@@ -377,6 +378,27 @@ class SourceImport extends Command
             $n++;
         }
         $this->line("  $n golf courses imported");
+    }
+
+    /**
+     * Listing-card photos (course-cards.json: slug => "src:..." ref, as goeurogolf.com's country course lists show them).
+     * Fills golf_courses.card_image where it is empty (--refresh replaces it); never touches anything else.
+     */
+    private function courseCards(): void
+    {
+        $this->info('Golf course card photos');
+        $n = 0;
+        foreach ($this->json('course-cards.json') as $slug => $ref) {
+            $course = GolfCourse::where('slug', $slug)->first();
+            if (! $course || ($course->card_image && ! $this->option('refresh'))) {
+                continue;
+            }
+            if ($path = $this->image($ref, $course->name)) {
+                $course->update(['card_image' => $path]);
+                $n++;
+            }
+        }
+        $this->line("  $n card photos set");
     }
 
     // ---------------------------------------------------------------- pages

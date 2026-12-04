@@ -108,17 +108,18 @@ class EnquiryService
         return $enquiry;
     }
 
-    /** Keep only answers for known quiz steps; stored as {question key: answer}. */
+    /** Keep only answers for known quiz steps whose condition was met (follow-ups); stored as {question key: answer}. */
     private function cleanQuiz(array $answers): ?array
     {
         if (! $answers) {
             return null;
         }
-        $keys = QuizStep::pluck('key')->all();
         $clean = [];
-        foreach ($answers as $key => $value) {
-            if (in_array($key, $keys, true) && is_string($value) && $value !== '') {
-                $clean[$key] = mb_substr(strip_tags($value), 0, 120);
+        // in quiz order, so a follow-up is checked against answers already kept (Ireland -> priority -> area)
+        foreach (QuizStep::orderBy('sort')->orderBy('id')->get() as $step) {
+            $value = $answers[$step->key] ?? null;
+            if (is_string($value) && $value !== '' && $step->shownFor($clean)) {
+                $clean[$step->key] = mb_substr(strip_tags($value), 0, 120);
             }
         }
 

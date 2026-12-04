@@ -1,6 +1,6 @@
 {{-- Blog, a copy of goeurogolf.com/blogs/: hero "Travel, discover, and experience Europe", then the posts (Admin > Travel
      guides; the three posts the source shows are copied by `php artisan source:import`). --}}
-@extends('layouts.inner', ['heroTitle' => 'Travel, discover, and', 'heroAccent' => 'experience Europe',
+@extends('layouts.inner', ['heroWidth' => 550, 'heroContainer' => 1120, 'heroTitle' => 'Travel, discover, and', 'heroAccent' => 'experience Europe',
     'heroText' => 'Ready to conquer Europe? Join GoEuroTours as we dive headfirst into the thrilling, mind-blowing, and downright awesome journey across the continent!'])
 
 @section('main')

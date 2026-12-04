@@ -24,16 +24,16 @@
 <section class="relative isolate overflow-hidden bg-brand-navy text-white" aria-labelledby="hero-title">
     @if($cover)<x-picture :path="$cover" alt="" priority hires sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
     <div class="absolute inset-0 -z-10 bg-gradient-to-r from-brand-navy-dark/85 via-brand-navy-dark/55 to-brand-navy-dark/40" aria-hidden="true"></div>
-    <div class="container-x grid items-center gap-8 pb-10 pt-24 sm:pt-32 lg:min-h-[36rem] lg:grid-cols-2 lg:gap-14 lg:pt-36">
+    <div class="container-x [--cx:1420px] grid items-center gap-8 pb-10 pt-24 sm:pt-32 lg:min-h-[36rem] lg:grid-cols-2 xl:grid-cols-[690px_1fr] lg:gap-14 lg:pt-36">
         <div class="mobile-center">
             @if($p->rating)<p class="inline-flex items-center gap-2 text-xs text-white/90">{{ number_format((float) $p->rating, 1) }} <x-stars :rating="(float) $p->rating" class="text-brand-gold"/> Excellent Reviews On Google</p>@endif
-            <h1 id="hero-title" class="mt-3 text-4xl text-white sm:text-5xl">{{ $p->title }}</h1>
-            @if($p->subtitle)<p class="mt-3 text-base text-white/90">{{ $p->subtitle }}</p>@endif
+            <h1 id="hero-title" class="geg-hero-title geg-hero-title-42 mt-3 text-4xl text-white sm:text-5xl">{{ $p->title }}</h1>
+            @if($p->subtitle)<p class="geg-hero-intro geg-hero-intro-19 mt-3 text-base text-white/90">{{ $p->subtitle }}</p>@endif
             @if($p->is_sample)<p class="mt-3 inline-block bg-brand-gold px-2 py-0.5 text-xs font-medium uppercase text-brand-navy">Sample itinerary</p>@endif
         </div>
         <div class="text-left"><x-hero-survey/></div>
     </div>
-    @include('partials.geg.ticker', ['items' => ['Save Up To 27%', 'Premium Service', 'Explore More Options', 'Zero Risk, All Reward'], 'label' => 'Why book with us'])
+    @include('partials.geg.ticker', ['items' => ['Save Up To 27%', 'Premium Service', 'Explore More Options', 'Zero Risk, All Reward'], 'label' => 'Why book with us', 'style' => 'perks'])
 </section>
 
 {{-- Summary --}}
@@ -50,13 +50,13 @@
                 @if($p->destination)<li class="flex items-center gap-2"><x-icon name="pin" class="size-4 text-brand-gold-dark"/> {{ $p->tourType ? $p->tourType->name.' | ' : '' }}{{ $p->destination->name }}</li>@endif
             </ul>
             @if($courses)
-                <p class="mt-5 text-[0.7rem] font-medium uppercase tracking-[0.16em]">Golf Courses:</p>
+                <p class="mt-5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] lg:text-[15px]">Golf Courses:</p>
                 <ul class="mt-2 grid gap-x-8 text-left text-sm sm:grid-cols-2">
                     @foreach($courses as $c)<li class="flex items-center gap-3 border-b border-gray-200 py-2.5"><span class="text-brand-gold-dark" aria-hidden="true">+</span>{{ $c }}</li>@endforeach
                 </ul>
             @endif
             <div class="mt-6">
-                @if($p->hasSale())<p class="text-sm text-ink-soft">From <span class="line-through">{{ $p->currencySign() }}{{ number_format((float) $p->price_was) }}</span></p>@endif
+                @if($p->hasSale())<p class="text-sm font-medium text-ink-soft lg:text-lg">From <span class="line-through">{{ $p->currencySign() }}{{ number_format((float) $p->price_was) }}</span></p>@endif
                 <p class="text-3xl font-medium text-brand-blue">{{ $p->priceLabel() }}</p>
             </div>
         </div>
@@ -86,7 +86,7 @@
                             <article class="grid gap-6 py-8 md:grid-cols-[1fr_1fr] md:items-center">
                                 <div>
                                     <h3 class="flex items-center gap-3 font-sans text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink">{{ $day['title'] ?? 'Day '.$loop->iteration }}<span class="h-px w-10 bg-brand-gold"></span></h3>
-                                    <div class="geg-prose mt-3 text-[0.92rem] text-ink-soft">{!! str_contains((string) ($day['body'] ?? ''), '<') ? \App\Support\Html::clean($day['body']) : nl2br(e($day['body'] ?? '')) !!}</div>
+                                    <div class="geg-prose mt-3 text-[0.92rem]">{!! str_contains((string) ($day['body'] ?? ''), '<') ? \App\Support\Html::clean($day['body']) : nl2br(e($day['body'] ?? '')) !!}</div>
                                 </div>
                                 @if($img)<div class="relative aspect-[16/10] overflow-hidden bg-brand-mist"><x-picture :path="$img" alt="{{ $p->title }}, {{ $day['title'] ?? '' }}" sizes="(min-width: 1024px) 24rem, 90vw" class="absolute inset-0 h-full w-full object-cover"/></div>@endif
                             </article>
@@ -135,9 +135,9 @@
 @if($related->isNotEmpty())
 <section class="home-sec bg-white py-16" aria-labelledby="related-title">
     <div class="container-x">
-        @include('partials.geg.heading', ['eyebrow' => 'Your next fairway awaits', 'title' => 'Planning Your Next', 'accent' => 'Golf Escape?', 'id' => 'related-title',
+        @include('partials.geg.heading', ['eyebrow' => 'Your next fairway awaits', 'title' => 'Planning Your Next', 'accent' => 'Golf Escape?', 'id' => 'related-title', 'dw' => 973,
             'text' => 'Discover exceptional golf experiences, world-class courses, and unforgettable moments. From iconic fairways to hidden gems, explore inspiring destinations and tailor-made golf journeys designed around the way you love to travel.'])
-        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-10 grid gap-2.5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
             @foreach($related as $r)<x-geg-package-card :package="$r"/>@endforeach
         </div>
     </div>

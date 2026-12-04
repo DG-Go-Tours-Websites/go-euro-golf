@@ -16,10 +16,10 @@
 <section class="relative isolate overflow-hidden bg-brand-navy text-white" aria-labelledby="hero-title">
     @if($course->image)<x-picture :path="$course->image" alt="" priority hires sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
     <div class="absolute inset-0 -z-10 bg-gradient-to-r from-brand-navy-dark/85 via-brand-navy-dark/55 to-brand-navy-dark/40" aria-hidden="true"></div>
-    <div class="container-x grid items-center gap-8 pb-10 pt-24 sm:pt-32 lg:min-h-[36rem] lg:grid-cols-[1fr_1fr] lg:gap-14 lg:pt-36">
+    <div class="container-x [--cx:1420px] grid items-center gap-8 pb-10 pt-24 sm:pt-32 lg:min-h-[36rem] lg:grid-cols-2 xl:grid-cols-[690px_1fr] lg:gap-14 lg:pt-36">
         <div class="mobile-center">
             <p class="inline-flex items-center gap-2 text-xs text-white/90"><x-stars :rating="5" class="text-brand-gold"/> Excellent Reviews on Google</p>
-            <h1 id="hero-title" class="mt-3 text-4xl text-white sm:text-5xl">{{ $course->name }}</h1>
+            <h1 id="hero-title" class="geg-hero-title geg-hero-title-42 mt-3 text-4xl text-white sm:text-5xl">{{ $course->name }}</h1>
             @if($course->destination)<p class="mt-3 text-[0.7rem] uppercase tracking-[0.2em] text-brand-gold">{{ collect([$course->region ? ucwords(strtolower($course->region)) : null, $course->destination->name])->filter()->join(' · ') }}</p>@endif
         </div>
         <div class="text-left"><x-hero-survey/></div>
@@ -70,9 +70,9 @@
 @if($packages->isNotEmpty())
 <section class="home-sec bg-white py-16" aria-labelledby="course-packages-title">
     <div class="container-x">
-        @include('partials.geg.heading', ['eyebrow' => 'Explore our golf packages', 'title' => 'Discover Golf Packages for', 'accent' => 'This Course', 'id' => 'course-packages-title',
+        @include('partials.geg.heading', ['eyebrow' => 'Explore our golf packages', 'title' => 'Discover Golf Packages for', 'accent' => 'This Course', 'dw' => 973, 'id' => 'course-packages-title',
             'text' => 'Explore curated golf packages featuring this exceptional course, with handpicked stays, memorable experiences, and seamless travel arrangements. Find the perfect golf escape and discover a journey tailored to the way you love to play.'])
-        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-10 grid gap-2.5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
             @foreach($packages as $p)<x-geg-package-card :package="$p"/>@endforeach
         </div>
     </div>

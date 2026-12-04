@@ -187,42 +187,93 @@ Alpine.data('enquiryForm', (opts = {}) => ({
 }));
 
 /* ------------------------------------------------------------------
+ | Looping slide carousel (home "Travel in Style" destinations), as the
+ | source's Elementor carousel: 3 / 2 / 1 per view (lg / md / phone, CSS
+ | var --pv), infinite loop, autoplay every 3s with a 0.5s slide, pauses on
+ | hover / focus and stops after the visitor uses it; arrows, dots, swipe.
+ | The view renders the n slides three times (copies 1 and 3 are inert
+ | clones); the track sits on copy 2 and jumps back by n, without
+ | animation, whenever it moves into copy 1 or 3.
+ * ------------------------------------------------------------------ */
+Alpine.data('loopCarousel', (n, delay = 3000) => ({
+    n, i: n, animate: true, hold: false, stopped: false, timer: null, x0: null,
+    init() {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) this.stopped = true;
+        this.timer = setInterval(() => { if (!this.hold && !this.stopped && !document.hidden) this.go(this.i + 1); }, delay);
+    },
+    destroy() { clearInterval(this.timer); },
+    get current() { return ((this.i - this.n) % this.n + this.n) % this.n; },
+    go(to) { this.animate = true; this.i = to; },
+    user(to) { this.stopped = true; this.go(to); },
+    settle() {
+        if (this.i >= 2 * this.n || this.i < this.n) {
+            this.animate = false;
+            this.i = this.n + this.current;
+            requestAnimationFrame(() => requestAnimationFrame(() => { this.animate = true; }));
+        }
+    },
+    down(e) { this.x0 = e.clientX; },
+    up(e) { if (this.x0 === null) return; const dx = e.clientX - this.x0; this.x0 = null; if (Math.abs(dx) > 40) this.user(this.i + (dx < 0 ? 1 : -1)); },
+}));
+
+/* ------------------------------------------------------------------
  | Hero quiz: data-driven steps (from the database), answers kept in
  | Alpine state and submitted with the contact form in ONE request.
  * ------------------------------------------------------------------ */
 Alpine.data('heroQuiz', (steps) => ({
+    // Steps can be conditional (showIf: [step key, answer]), as on goeurogolf.com: Ireland -> area of Ireland (Yes -> which
+    // area), UK -> which country. The visitor's path = the steps shown for their answers; only those answers are sent.
     steps,
-    i: 0,
+    i: 0,             // index into steps; steps.length = the contact form
     answers: {},
     ready: false,     // true once Alpine has taken over from the server-rendered first question
     touched: false,   // true after the first click, so only later steps animate in
     holdH: 0,         // height of the server-rendered first question, kept for the interactive one so the card does not jump
     init() { this.holdH = this.$refs.ssr ? Math.ceil(this.$refs.ssr.getBoundingClientRect().height) : 0; this.ready = true; },
-    get total() { return this.steps.length; },
-    get onForm() { return this.i >= this.total; },
+    shown(idx) {
+        const s = this.steps[idx];
+        if (!s || !s.showIf) return !!s;
+        const [key, value] = s.showIf;
+        const parent = this.steps.findIndex((x) => x.key === key);
+        return this.answers[key] === value && (parent < 0 || this.shown(parent));
+    },
+    get path() { return this.steps.map((s, idx) => idx).filter((idx) => this.shown(idx)); },
+    get total() { return this.path.length; },
+    get pos() { const p = this.path.indexOf(this.i); return p < 0 ? this.total : p; },
+    get onForm() { return this.i >= this.steps.length; },
     get step() { return this.steps[this.i] || null; },
-    get pct() { return Math.round((this.i / (this.total + 1)) * 100); },
+    get pct() { return Math.round((this.pos / (this.total + 1)) * 100); },
+    get sent() {
+        const out = {};
+        for (const idx of this.path) { const k = this.steps[idx].key; if (this.answers[k]) out[k] = this.answers[k]; }
+        return out;
+    },
     pick(label) {
         this.answers[this.step.key] = label;
         setTimeout(() => this.advance(), 180);
     },
     advance() {
         this.touched = true;
-        if (this.i < this.total) this.i++;
+        let n = this.i + 1;
+        while (n < this.steps.length && !this.shown(n)) n++;
+        this.i = Math.min(n, this.steps.length);
         this.$nextTick(() => this.$refs.card?.querySelector('[data-autofocus]')?.focus({ preventScroll: true }));
     },
     next() { if (this.answers[this.step.key]) this.advance(); },
-    back() { this.touched = true; if (this.i > 0) this.i--; },
-    summary() {
-        return this.steps.filter((s) => this.answers[s.key]).map((s) => this.answers[s.key]).join(' · ');
+    back() {
+        this.touched = true;
+        let n = this.i - 1;
+        while (n > 0 && !this.shown(n)) n--;
+        if (n >= 0) this.i = n;
     },
+    summary() { return Object.values(this.sent).join(' · '); },
 }));
 
 /* ------------------------------------------------------------------
  | Mobile carousels: any [data-carousel] row gets prev/next arrows and
  | dots under it so people can tell it swipes. data-carousel="sm|md|lg" = the
  | breakpoint where the row stops being a carousel ("all" = never); data-carousel-light
- | for dark backgrounds.
+ | for dark backgrounds. Add .geg-peek (app.css) for a phone row with a right offset.
  * ------------------------------------------------------------------ */
 function initCarousels() {
     document.querySelectorAll('[data-carousel]').forEach((track) => {
@@ -262,8 +313,10 @@ function initCarousels() {
             if (!b) return;
             const to = Math.max(0, Math.min(count - 1, cur + Number(b.dataset.dir)));
             const max = track.scrollWidth - track.clientWidth;
-            // centre the card on phones (one card visible), align it to the start when several are visible
-            const left = to === count - 1 ? max : count === items.length ? items[to].offsetLeft - (track.clientWidth - items[to].offsetWidth) / 2 : to * step();
+            // centre the card on phones (one card visible), align it to the start when several are visible or the
+            // row has a right offset (.geg-peek: the next card peeks in, so the current one sits at the start)
+            const peek = track.classList.contains('geg-peek') && getComputedStyle(track).display === 'flex';
+            const left = to === count - 1 ? max : peek ? to * step() : count === items.length ? items[to].offsetLeft - (track.clientWidth - items[to].offsetWidth) / 2 : to * step();
             track.scrollTo({ left: Math.max(0, Math.min(max, left)), behavior: 'smooth' });
         });
         track.addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true });

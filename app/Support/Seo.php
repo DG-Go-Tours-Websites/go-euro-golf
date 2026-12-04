@@ -97,7 +97,7 @@ class Seo
     public static function fontPreloads(): array
     {
         $urls = [];
-        foreach (['@fontsource-variable/jost/files/jost-latin-wght-normal.woff2', '@fontsource/italiana/files/italiana-latin-400-normal.woff2'] as $f) {
+        foreach (['@fontsource-variable/jost/files/jost-latin-wght-normal.woff2', '@fontsource/italiana/files/italiana-latin-400-normal.woff2', '@fontsource/lexend-deca/files/lexend-deca-latin-500-normal.woff2'] as $f) {
             try {
                 $urls[] = Vite::asset("node_modules/{$f}");
             } catch (\Throwable) {

@@ -23,6 +23,71 @@
     font-weight: 400;
     src: url('@fontsource/italiana/files/italiana-latin-400-normal.woff2') format('woff2');
 }
+/* Header menu items (Lexend Deca 500) and the home hero eyebrow (DM Sans 400), as on goeurogolf.com */
+@font-face {
+    font-family: 'Lexend Deca';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 500;
+    src: url('@fontsource/lexend-deca/files/lexend-deca-latin-500-normal.woff2') format('woff2');
+}
+@font-face { /* "Explore all golf courses" button in the Golf Courses mega menu, as on the source */
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 600;
+    src: url('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2') format('woff2');
+}
+@font-face { /* course-name marquee in the heroes (golf courses, country pages), as on the source */
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face { /* page numbers of the home "Signature Golf Trips" pager, as on the source */
+    font-family: 'Roboto Slab';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 500;
+    src: url('@fontsource/roboto-slab/files/roboto-slab-latin-500-normal.woff2') format('woff2');
+}
+@font-face { /* home hero country marquee */
+    font-family: 'Lexend Deca';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 300;
+    src: url('@fontsource/lexend-deca/files/lexend-deca-latin-300-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2') format('woff2');
+}
+@font-face { /* Golf Courses mega menu taglines */
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 500;
+    src: url('@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2') format('woff2');
+}
+@font-face { /* Golf Courses mega menu subtitle */
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 600;
+    src: url('@fontsource/dm-sans/files/dm-sans-latin-600-normal.woff2') format('woff2');
+}
+/* 700: package card titles and tier eyebrows (bold on goeurogolf.com) */
+@font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+    src: url('@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2') format('woff2');
+}
 
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
@@ -44,6 +109,10 @@
 @theme {
     --font-sans: 'Jost Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --font-display: 'Italiana', Georgia, 'Times New Roman', serif;
+    --font-nav: 'Lexend Deca', ui-sans-serif, system-ui, sans-serif;
+    --font-eyebrow: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-code-label: 'JetBrains Mono', ui-monospace, monospace;
+    --font-pager: 'Roboto Slab', Georgia, serif;
 
     --color-brand-sky: #f5e8d3;
     --color-brand-gold: #d5a24b;
@@ -86,7 +155,8 @@
         font-weight: 350;
         overflow-x: hidden;
     }
-    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; letter-spacing: .01em; font-weight: 400;
+    /* weight 600: goeurogolf.com sets its Italiana headings at 600 (measured 2026-12-04); utilities still override */
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; letter-spacing: .01em; font-weight: 600;
         /* even line lengths: never one word alone on the last line (e.g. "Chauffeur Driven / Tours Packages") */
         text-wrap: balance; }
     p { text-wrap: pretty; }
@@ -105,8 +175,9 @@
 }
 
 @layer components {
-    .container-x { width: 100%; max-width: 1390px; margin-inline: auto; padding-inline: 1rem; }
-    @media (min-width: 40rem) { .container-x { padding-inline: 1.5rem; } }
+    /* Content width = --cx (goeurogolf.com: 1390px; narrower sections set [--cx:1120px] etc.); the side padding sits outside it. */
+    .container-x { --cx: 1390px; width: 100%; max-width: calc(var(--cx) + 30px); margin-inline: auto; padding-inline: 15px; }
+    @media (min-width: 40rem) { .container-x { max-width: calc(var(--cx) + 3rem); padding-inline: 1.5rem; } }
 
     .prose-ggt { max-width: 65ch; }
     .prose-ggt > * + * { margin-top: 1rem; }
@@ -116,6 +187,8 @@
     .prose-ggt ol { list-style: decimal; padding-left: 1.25rem; }
     .prose-ggt a { color: var(--color-brand-blue); text-decoration: underline; }
     /* Rich text copied from goeurogolf.com inner pages: full column width, inline photos */
+    /* Thin tan waves (decoration in the About Us mega menu), the source's own SVG; size and place with utilities */
+    .geg-waves { pointer-events: none; opacity: .45; background: no-repeat 0 0 / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='320' viewBox='0 0 420 320'%3E%3Cg fill='none' stroke='%23B59A6A' stroke-width='1'%3E%3Cpath d='M420 30C350 15 300 45 270 85S180 145 90 120 20 145 0 180'/%3E%3Cpath d='M420 55C350 40 310 70 280 105S190 170 100 145 25 170 0 205'/%3E%3Cpath d='M420 80C360 65 320 90 290 125S200 195 110 170 30 195 0 230'/%3E%3Cpath d='M420 105C370 90 330 110 300 145S210 220 120 195 35 220 0 255'/%3E%3Cpath d='M420 130C380 115 340 135 310 165S220 245 130 220 40 245 0 280'/%3E%3Cpath d='M420 155C390 140 350 160 320 185S230 270 140 245 45 270 0 305'/%3E%3C/g%3E%3C/svg%3E"); }
     /* Endless photo strip (partials/site/marquee): the track holds two copies of the set and slides by one set */
     .geg-marquee { overflow: hidden;
         -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
@@ -134,7 +207,7 @@
     .geg-prose h2 { font-size: 1.9rem; line-height: 1.2; font-weight: 400; margin-top: 2.25rem; color: var(--color-ink); }
     .geg-prose h3 { font-size: 1.45rem; line-height: 1.3; font-weight: 400; margin-top: 1.75rem; color: var(--color-ink); }
     .geg-prose h4 { font-size: 1.05rem; font-weight: 700; margin-top: 1.5rem; }
-    .geg-prose ul { list-style: disc; padding-left: 1.25rem; } .geg-prose ol { list-style: decimal; padding-left: 1.25rem; }
+    .geg-prose ul { list-style: disc; padding-left: 32px; } .geg-prose ol { list-style: decimal; padding-left: 32px; }
     .geg-prose li + li { margin-top: .35rem; }
     .geg-prose a { color: var(--color-brand-blue); text-decoration: underline; text-underline-offset: 2px; }
     .geg-prose strong, .geg-prose b { font-weight: 600; }
@@ -162,10 +235,14 @@
     :is(.btn, .btn-pill, .btn-box):disabled { opacity: .6; cursor: not-allowed; }
     @media (prefers-reduced-motion: reduce) { :is(.btn, .btn-pill, .btn-box):hover { transform: none; } }
 
-    .btn-primary, .btn-pill, .btn-box.red { background: var(--color-brand-gold); color: var(--color-brand-navy); } /* CTA gold with navy text, as on goeurogolf.com */
-    :is(.btn-primary, .btn-pill, .btn-box.red):hover { background: #e2b766; color: var(--color-brand-navy); }
-    .btn-gold { background: var(--color-brand-gold); color: var(--color-brand-navy); }
-    .btn-gold:hover { background: var(--color-brand-gold-dark); color: var(--color-brand-navy); }
+    /* Gold CTAs as on goeurogolf.com (measured 2026-12-04, owner's request): white text, 18px (14px small), 1px tracking;
+       hover = navy #181E2E with white text, or white with navy text on dark backgrounds (.btn-on-dark).
+       Note: white on gold is 2.3:1, below WCAG AA (owner's choice). */
+    .btn-primary, .btn-pill, .btn-box.red, .btn-gold { background: var(--color-brand-gold); color: #fff; font-size: 18px; letter-spacing: 1px; }
+    :is(.btn-primary, .btn-pill, .btn-box.red, .btn-gold):hover { background: var(--color-brand-navy-dark); color: #fff; }
+    :is(.btn-primary, .btn-pill, .btn-box.red, .btn-gold).btn-on-dark:hover { background: #fff; color: var(--color-brand-navy-dark); }
+    :is(.btn-primary, .btn-pill, .btn-box.red, .btn-gold):is(.btn-sm, .btn-box) { font-size: 14px; }
+    :is(.btn-primary, .btn-pill, .btn-box.red, .btn-gold).btn-lg { font-size: 18px; }
     .btn-white { background: #fff; color: var(--color-brand-navy); }
     .btn-white:hover { background: var(--color-brand-sky-light); color: var(--color-brand-navy); }
     .btn-outline { border-color: var(--color-brand-navy); color: var(--color-brand-navy); background: transparent; }
@@ -174,6 +251,58 @@
     .btn-outline-blue:hover { background: var(--color-brand-blue); color: #fff; }
     .btn-outline-light, .btn-box.ghost { border-color: rgb(255 255 255 / .85); color: #fff; background: transparent; }
     :is(.btn-outline-light, .btn-box.ghost):hover { background: #fff; color: var(--color-brand-navy); }
+    /* Package card GET A QUOTE (x-geg-package-card), the source's: Italiana 14px / 600, 2px tracking, 15px 10px padding.
+       Navy text instead of the source's white (white on gold is 2.3:1). */
+    .btn-card { display: inline-flex; align-items: center; justify-content: center; padding: 15px 10px; background: var(--color-brand-gold); color: #fff; font-family: var(--font-display); font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: 2px; text-transform: uppercase; transition: background-color .2s, color .2s; }
+    .btn-card:hover { background: var(--color-brand-navy-dark); color: #fff; }
+    /* "Contact us" on Why Book With Us, as on the source: JetBrains Mono 14px / 600, 2px tracking, gold, white border */
+    .btn-mono { display: inline-flex; align-items: center; justify-content: center; padding: 15px 30px; border: 1px solid #fff; border-radius: 3px; background: var(--color-brand-gold); color: #fff;
+        font-family: var(--font-code-label); font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: 2px; text-transform: uppercase; transition: background-color .2s; }
+    .btn-mono:hover { background: var(--color-brand-navy-dark); }
+    /* Pager under the home "Signature Golf Trips" (the source's Elementor pagination, measured 2026-12-04):
+       48px navy arrow boxes with a gold border and gold arrow (40% opacity when there is no page that way),
+       38px number boxes: current = navy with white text, others = gold with navy text. */
+    .geg-pager-arrow { display: grid; place-items: center; width: 48px; height: 48px; background: var(--color-brand-navy); border: 1px solid var(--color-brand-gold); color: var(--color-brand-gold); transition: opacity .2s, background-color .2s; }
+    .geg-pager-arrow:hover { background: var(--color-brand-navy-dark); }
+    .geg-pager-arrow.is-disabled { opacity: .4; cursor: default; }
+    .geg-pager-num { display: grid; place-items: center; width: 38px; height: 38px; background: var(--color-brand-gold); border: 1px solid var(--color-brand-gold); color: var(--color-brand-navy); transition: background-color .2s, color .2s; }
+    .geg-pager-num:hover { background: var(--color-brand-navy); border-color: var(--color-brand-navy); color: #fff; }
+    .geg-pager-num.is-current { background: var(--color-brand-navy); border-color: var(--color-brand-navy); color: #fff; cursor: default; }
+    /* Home "Moments Worth Travelling For" tiles (partials/geg/moments), the source's own CSS (.gallery-box,
+       .main-gallery-details, .gallery-details on goeurogolf.com): the resting label lifts away and blurs out while a
+       dark frosted panel rises and sharpens. Also opens on keyboard focus / tap (:focus-within). */
+    .geg-moment { position: relative; display: block; height: 300px; overflow: hidden; background: var(--color-brand-navy); outline-offset: 3px; }
+    .geg-moment-label, .geg-moment-details { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; box-sizing: border-box; }
+    .geg-moment-label { padding: 20px; opacity: 1; visibility: visible; transform: translateY(0); filter: blur(0); pointer-events: auto;
+        transition: opacity .6s cubic-bezier(.22, 1, .36, 1), transform .6s cubic-bezier(.22, 1, .36, 1), filter .6s cubic-bezier(.22, 1, .36, 1), visibility .6s; }
+    .geg-moment-details { top: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px;
+        opacity: 0; visibility: hidden; transform: translateY(18px); filter: blur(6px); pointer-events: none;
+        background: rgb(7 10 18 / .72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgb(255 255 255 / .12);
+        transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1), filter .7s cubic-bezier(.22, 1, .36, 1), visibility .7s; }
+    .geg-moment:is(:hover, :focus-within) .geg-moment-label { opacity: 0; visibility: hidden; transform: translateY(-10px); filter: blur(6px); pointer-events: none; }
+    .geg-moment:is(:hover, :focus-within) .geg-moment-details { opacity: 1; visibility: visible; transform: translateY(0); filter: blur(0); pointer-events: auto; }
+    /* eyebrow on the tiles: Jost 16px, 2px tracking, gold, then the 70px gold gradient rule */
+    .geg-moment-eyebrow { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 400; line-height: 1.1; letter-spacing: 2px; text-transform: uppercase; color: var(--color-brand-gold); }
+    .geg-moment-eyebrow::after { content: ''; flex-shrink: 0; width: 70px; height: 1px; background: linear-gradient(90deg, #d4af37 0%, #ffb133 75%, transparent 100%); }
+    @media (prefers-reduced-motion: reduce) { .geg-moment-label, .geg-moment-details { transition: opacity .2s, visibility .2s; transform: none !important; filter: none !important; } }
+    /* Looping carousel (home destinations, x-data loopCarousel): --pv slides per view, 5px gaps, tan round arrows */
+    /* phones: one slide 50px narrower than the row, 10px gap, so the next one peeks in on the right (--off) */
+    .geg-loop { position: relative; --pv: 1; --gap: 10px; --off: 50px; --slide: calc((100% - var(--off) - var(--gap) * (var(--pv) - 1)) / var(--pv)); }
+    @media (min-width: 48rem) { .geg-loop { --pv: 2; --gap: 5px; --off: 0px; } }
+    @media (min-width: 64rem) { .geg-loop { --pv: 3; } }
+    .geg-loop-track { display: flex; gap: var(--gap); touch-action: pan-y; transform: translateX(calc(var(--i, 0) * -1 * (var(--slide) + var(--gap)))); }
+    .geg-loop-track.is-animated { transition: transform .5s ease; }
+    .geg-loop-slide { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+        flex: 0 0 var(--slide); height: 500px; padding: 30px; background: var(--color-brand-navy); }
+    .geg-loop-arrow { position: absolute; top: calc(50% - 40px); z-index: 2; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 9999px;
+        background: var(--color-brand-orange); color: rgb(238 238 238 / .9); transition: background-color .25s, color .25s; }
+    .geg-loop-arrow:hover { background: var(--color-brand-navy-dark); color: #fff; }
+    .geg-loop-dot { width: 8px; height: 8px; border-radius: 9999px; background: rgb(24 30 46 / .25); transition: background-color .25s, width .25s; }
+    .geg-loop-dot.is-active { width: 22px; background: var(--color-brand-orange); }
+    @media (prefers-reduced-motion: reduce) { .geg-loop-track.is-animated { transition: none; } }
+    /* Package card: faint concentric circles in the bottom right corner (the source's own gradient) */
+    .geg-pcard::after { content: ''; position: absolute; z-index: -1; right: -80px; bottom: -100px; width: 380px; height: 380px; opacity: .32; pointer-events: none;
+        background: repeating-radial-gradient(65% 50%, transparent 0, transparent 13px, rgb(176 139 67 / .18) 14px, rgb(176 139 67 / .18) 15px, transparent 16px, transparent 29px); }
 
     .btn-sm, .btn-box { min-height: 2.25rem; padding: .55rem 1.15rem; font-size: .68rem; }
     .btn-lg { min-height: 3.25rem; padding: 1rem 2.75rem; font-size: .85rem; }
@@ -254,15 +383,17 @@
  |----------------------------------------------------------------------
  */
 @layer components {
-    .geg-eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .72rem; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--color-brand-blue); }
-    .geg-eyebrow::before { content: ''; width: 1.75rem; height: 1px; background: currentColor; }
-    .geg-eyebrow > .dot, .geg-eyebrow::after { content: none; }
+    /* Section eyebrow as on goeurogolf.com ("GOLF BEYOND THE ORDINARY." measured 2026-12-04): DM Sans 14px / 400,
+       1.2px tracking, uppercase, gold #D5A24B (owner's choice; note: 2.1:1 on cream, below WCAG AA), then a 70px gold
+       gradient rule 12px after the text. */
+    .geg-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-eyebrow); font-size: 14px; font-weight: 400; line-height: 1.1; letter-spacing: 1.2px; text-transform: uppercase; color: var(--color-brand-gold); }
+    .geg-eyebrow::after { content: ''; flex-shrink: 0; width: 70px; height: 1px; background: linear-gradient(90deg, #d4af37 0%, #ffb133 75%, transparent 100%); }
+    .geg-eyebrow::before { content: none; }
     .geg-eyebrow .dot { display: inline-block; width: .4rem; height: .4rem; border-radius: 9999px; background: var(--color-brand-red); box-shadow: 0 0 0 3px rgb(213 162 75 / .2); }
     .geg-eyebrow.on-dark { color: var(--color-brand-gold); }
-    .geg-eyebrow.on-dark::before { background: rgb(255 255 255 / .6); }
     .geg-h2 { font-size: 2.25rem; line-height: 1.12; font-weight: 400; letter-spacing: .01em; color: var(--color-ink); }
     @media (min-width: 64rem) { .geg-h2 { font-size: 3rem; } }
-    .geg-accent { font-style: italic; font-weight: 400; color: var(--color-brand-blue); }
+    .geg-accent { font-style: italic; font-weight: inherit; color: var(--color-brand-gold); } /* gold as on the source (owner, 2026-12-04) */
     .geg-accent.on-dark { color: var(--color-brand-gold); }
     .geg-accent.plain { text-decoration-color: #7a8794; text-decoration-thickness: 1px; }
     /* .discount-shield: unused decoration hook kept from the platform */
@@ -301,6 +432,118 @@
 /* Eyebrows are always one line. Phones: smaller, tighter tracking, shorter rule; app.js (fitEyebrows) shrinks any that still overflow. */
 .geg-eyebrow { white-space: nowrap; max-width: 100%; }
 @media (max-width: 39.98rem) {
-    .geg-eyebrow { font-size: .62rem; letter-spacing: .16em; gap: .45rem; }
-    .geg-eyebrow::before { width: 1.1rem; }
+    .geg-eyebrow { font-size: 12px; letter-spacing: 1px; gap: 10px; }
+    .geg-eyebrow::after { width: 40px; }
+    .geg-eyebrow.geg-rating-text { letter-spacing: 1.62px; }   /* hero review badge on phones, as on the source */
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+ | Headings and description text, all pages, measured on goeurogolf.com 2026-12-04 at 1897px (owner's request:
+ | match the source in size, weight and colour). Unlayered on purpose: beats the Tailwind utilities on the same
+ | elements (!important utilities such as `!text-white` on dark sections still win). Sizes apply from lg up;
+ | phones keep the smaller base sizes.
+ * ------------------------------------------------------------------------------------------------------------- */
+/* Section titles (.geg-h2): Italiana 600, navy #181E2E, 60px / 70px; variants 54 / 45 / 42px; -deep = #0E1B14 */
+.geg-h2 { font-weight: 600; letter-spacing: 0; color: var(--color-brand-navy-dark); }
+.geg-h2.geg-h2-deep { color: #0e1b14; }
+@media (min-width: 64rem) {
+    .geg-h2 { font-size: 60px; line-height: 70px; }
+    .geg-h2.geg-h2-54 { font-size: 54px; line-height: 1.2; }
+    .geg-h2.geg-h2-45 { font-size: 45px; line-height: 1.2; }
+    .geg-h2.geg-h2-42 { font-size: 42px; line-height: 1.2; }
+}
+/* Accent words: the source's gold, italic, same weight as their heading (was dark gold #7A5C26) */
+.geg-accent, .geg-accent.on-dark { color: var(--color-brand-gold); font-weight: inherit; }
+
+/* Inner-page hero H1: 60px / 600 (course and package names 42px, the reviews page 51px) */
+.geg-hero-title { font-weight: 600; }
+@media (min-width: 64rem) {
+    .geg-hero-title { font-size: 60px; line-height: 1.2; }
+    .geg-hero-title.geg-hero-title-51 { font-size: 51px; letter-spacing: normal; }
+    .geg-hero-title.geg-hero-title-42 { font-size: 42px; }
+}
+/* Hero intro: 18px / 400 white (package pages: 19px / 300) */
+.geg-hero-intro { font-size: 18px; line-height: 1.5; font-weight: 400; color: #fff; }
+.geg-hero-intro.geg-hero-intro-19 { font-size: 19px; font-weight: 300; }
+
+/* Descriptions (.geg-desc): Jost 300, 18px / 27px, navy #181E2E on light, white on dark.
+   -20 contact paragraphs, -19 course list intro, -17 FAQ intro and the experience cards (77% white), -15 cards,
+   -soft = 87% navy (the 3 steps). */
+.geg-desc { font-size: 18px; line-height: 27px; font-weight: 300; color: var(--color-brand-navy-dark); }
+.geg-desc.on-dark { color: #fff; }
+.geg-desc.geg-desc-20 { font-size: 20px; line-height: 30px; }
+.geg-desc.geg-desc-19 { font-size: 19px; line-height: 1.5; }
+.geg-desc.geg-desc-17 { font-size: 17px; line-height: 25.5px; }
+.geg-desc.geg-desc-15 { font-size: 15px; line-height: 19px; color: #fff; }
+.geg-desc.geg-desc-card { color: rgb(252 250 248 / .77); }
+.geg-desc.geg-desc-soft { color: rgb(24 30 46 / .87); }
+
+/* Rich text (content pages, package days and tabs): paragraphs 18px / 300 navy, H2 45px / 600 navy;
+   golf course tabs 17px / 400 */
+.geg-prose p, .geg-prose li { font-size: 18px; line-height: 1.6; font-weight: 300; color: var(--color-brand-navy-dark); }
+.geg-prose h2 { font-weight: 600; color: var(--color-brand-navy-dark); }
+@media (min-width: 64rem) { .geg-prose h2 { font-size: 45px; line-height: 1.2; } }
+.geg-prose.geg-tab p, .geg-prose.geg-tab li { font-size: 17px; font-weight: 400; }
+.geg-desc.geg-desc-ink { color: var(--color-ink); }
+
+/* Home "Explore Our Signature Golf Trips" background, copied from goeurogolf.com (.packages-template-cont, 2026-12-04):
+   cream base + soft gold / green / white glows, and two faint rotated ring squares: ::before gold 30%, 950px, off the
+   bottom-right corner; ::after green 16%, 650px, off the top-left corner. The section clips them. */
+.geg-sig-bg {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #f4f1e9;
+    background-image:
+        radial-gradient(circle at 82% 18%, rgba(196, 164, 107, .16) 0%, rgba(196, 164, 107, .06) 24%, transparent 48%),
+        radial-gradient(circle at 8% 88%, rgba(42, 82, 67, .08) 0%, rgba(42, 82, 67, .035) 28%, transparent 52%),
+        radial-gradient(at 50% 45%, rgba(255, 255, 255, .92) 0%, transparent 68%),
+        linear-gradient(135deg, #f7f4ed 0%, #f4f1e9 48%, #eeeae0 100%);
+}
+.geg-sig-bg::before,
+.geg-sig-bg::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+}
+.geg-sig-bg::before {
+    background-image: repeating-radial-gradient(65% 45%, transparent 0, transparent 28px, rgba(180, 145, 83, .14) 29px, rgba(180, 145, 83, .14) 30px, transparent 31px, transparent 60px);
+    right: -360px;
+    bottom: -500px;
+    width: 950px;
+    height: 950px;
+    transform: rotate(-18deg);
+    opacity: .3;
+}
+.geg-sig-bg::after {
+    background-image: repeating-radial-gradient(70% 55%, transparent 0, transparent 25px, rgba(42, 82, 67, .11) 26px, rgba(42, 82, 67, .11) 27px, transparent 28px, transparent 53px);
+    top: -320px;
+    left: -320px;
+    width: 650px;
+    height: 650px;
+    transform: rotate(25deg);
+    opacity: .16;
+}
+
+/* Phone carousels with a right offset (home: course collection, experience, how it works, moments; the destinations
+   carousel does the same in .geg-loop): below md the row becomes a swipe strip, each card 50px narrower than the
+   content with 10px gaps, bleeding to the screen edge so the next card peeks in (goeurogolf.com's mobile Experience
+   carousel: offset 50px, spacing 10px). Arrows + dots come from [data-carousel] in app.js. */
+@media (max-width: 47.99rem) {
+    .geg-peek { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+        margin-inline: -15px; padding-inline: 15px; scroll-padding-inline: 15px; }
+    .geg-peek::-webkit-scrollbar { display: none; }
+    .geg-peek > * { flex: 0 0 calc(100% - 50px); min-width: 0; scroll-snap-align: start; }
+}
+
+/* "Why choose us" points on phones, copied from goeurogolf.com's mobile list (2026-12-04): two 170px columns, 20px
+   apart; Jost 13px; a faint rule under each; a gold ✦ and a short gold bar before the text. */
+@media (max-width: 47.99rem) {
+    .geg-why-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 0; }
+    .geg-why-list > li { display: block; position: relative; padding: 9px 0 9px 30px; font-size: 13px; line-height: 17.55px; font-weight: 400;
+        color: #1f2535; border-bottom: 1px solid rgb(31 37 53 / .14); }
+    .geg-why-list > li > [aria-hidden] { display: none; }
+    .geg-why-list > li::before { content: '✦'; position: absolute; left: 0; top: 10px; font-family: serif; font-size: 10px; line-height: 13.5px; color: var(--color-brand-gold); }
+    .geg-why-list > li::after { content: ''; position: absolute; left: 14px; top: 12px; width: 1px; height: 9px; background: var(--color-brand-gold); opacity: .65; }
 }

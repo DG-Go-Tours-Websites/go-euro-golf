@@ -31,7 +31,7 @@
 
         <p class="mt-8 text-sm text-ink-soft" role="status">{{ $packages->count() }} {{ \Illuminate\Support\Str::plural('golf trip', $packages->count()) }}@if($dest) in {{ $dest->name }}@endif @if($type) &middot; {{ $type->name }}@endif</p>
         @if($packages->isNotEmpty())
-            <div class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-4 grid gap-2.5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
                 @foreach($packages as $p)<x-geg-package-card :package="$p" heading-tag="h2"/>@endforeach
             </div>
         @else

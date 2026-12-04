@@ -49,6 +49,8 @@ class ImageSeeder extends Seeder
         'geg-courses-why' => 'A golf course in a coastal landscape',
         'geg-about' => 'Golfers on a European golf trip with Go Euro Golf',
         'geg-about-2' => 'Estoril Golf Course in Portugal',
+        'geg-contact' => 'Golfers on the course with Go Euro Golf',
+        'geg-why-contact' => 'Golfers enjoying a round on a European golf trip',
         'geg-dest-ireland' => 'A golf course in Ireland',
         'geg-dest-scotland' => 'Dundonald Links golf course in Scotland',
         'geg-dest-portugal' => 'A golf course in Portugal',
@@ -64,6 +66,7 @@ class ImageSeeder extends Seeder
         'geg-menu-england' => 'A golf course in England',
         'geg-menu-wales' => 'A coastal golf course in Wales',
         'geg-menu-spain' => 'A golf course in Spain',
+        'geg-menu-strand' => 'Links golf course in the dunes beside a river estuary in Ireland',
     ];
 
     public function run(): void

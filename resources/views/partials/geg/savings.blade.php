@@ -10,10 +10,10 @@
     ];
 @endphp
 <section class="home-sec bg-brand-mist py-16" aria-labelledby="savings-title">
-    <div class="container-x grid items-center gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+    <div class="container-x [--cx:1280px] grid items-center gap-10 lg:grid-cols-[1.3fr_1fr] xl:grid-cols-[743px_1fr] lg:gap-16">
         <div class="mobile-center">
-            <h2 id="savings-title" class="geg-h2">The Ultimate Golf Tour<br><em class="geg-accent">Savings Guide</em></h2>
-            <p class="mt-5 text-[0.95rem] leading-relaxed text-ink-soft">Unlock insider strategies to maximise value on your next golf holiday. This exclusive guide reveals how to save on tee times, accommodation, and complete golf tour packages — without sacrificing luxury.</p>
+            <h2 id="savings-title" class="geg-h2 geg-h2-54 geg-h2-deep">The Ultimate Golf Tour<br><em class="geg-accent">Savings Guide</em></h2>
+            <p class="geg-desc geg-desc-ink mt-5 text-[0.95rem] leading-relaxed">Unlock insider strategies to maximise value on your next golf holiday. This exclusive guide reveals how to save on tee times, accommodation, and complete golf tour packages — without sacrificing luxury.</p>
             <ul class="mt-6 space-y-4 text-left">
                 @foreach($points as [$icon, $t, $d])
                     <li class="flex items-start gap-4">
@@ -27,9 +27,9 @@
         <div class="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden bg-brand-navy">
             @if($photo)<x-picture :path="$photo->path" alt="" sizes="(min-width: 1024px) 24rem, 80vw" class="absolute inset-0 h-full w-full object-cover"/>@endif
             <div class="absolute right-5 top-5 text-right text-white [text-shadow:0_1px_6px_rgb(0_0_0/.5)]">
-                <p class="text-[0.65rem] font-medium uppercase tracking-[0.2em]">Insider guide</p>
+                <p class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] lg:text-sm">Insider guide</p>
                 <p class="mt-2 font-display text-3xl italic text-brand-gold">05</p>
-                <p class="text-[0.7rem] uppercase tracking-[0.16em]">Savings<br>strategies</p>
+                <p class="text-[0.7rem] font-semibold uppercase tracking-[0.16em] lg:text-sm">Savings<br>strategies</p>
             </div>
             <div class="absolute bottom-5 left-5 text-white [text-shadow:0_1px_6px_rgb(0_0_0/.6)]">
                 <p class="font-display text-xl">Ireland<br><em class="text-brand-gold">Links gold</em></p>

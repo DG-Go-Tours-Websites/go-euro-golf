@@ -5,8 +5,8 @@
 <section id="quote" aria-labelledby="quiz-title" class="scroll-mt-28 bg-white text-brand-navy shadow-2xl"
          x-data="heroQuiz(@js($steps))" x-ref="card">
     <div class="bg-brand-navy px-4 py-4 text-center text-white sm:px-8 sm:py-5">
-        <p class="text-[0.65rem] font-medium uppercase tracking-[0.28em] text-brand-gold">Plan Your Golf Journey</p>
-        <h2 id="quiz-title" class="mt-1 font-sans text-lg font-medium tracking-normal text-white sm:text-xl">Complete the survey. <span class="font-display text-brand-gold">Save up to 27%.</span></h2>
+        <p class="text-[0.65rem] font-bold uppercase tracking-[0.28em] text-brand-gold">Plan Your Golf Journey</p>
+        <h2 id="quiz-title" class="mt-1 font-sans text-lg font-semibold tracking-normal text-white sm:text-2xl">Complete the survey. <span class="font-display text-brand-gold">Save up to 27%.</span></h2>
         <p class="mt-1 text-xs text-white/80">Tell us a little about your ideal European golf experience.</p>
         <div class="mx-auto mt-3 h-1 max-w-xs overflow-hidden bg-white/15" role="progressbar" aria-label="Survey progress" :aria-valuenow="pct" aria-valuemin="0" aria-valuemax="100">
             <div class="h-full bg-brand-gold transition-all duration-500" :style="'width:' + Math.max(pct, 6) + '%'"></div>
@@ -26,7 +26,7 @@
                     <div class="mx-auto mt-3 grid max-w-md gap-2 sm:gap-2.5" style="grid-template-columns: repeat({{ min(4, count($first['options'])) }}, minmax(0, 1fr))">
                         @foreach($first['options'] as $o)
                             <span class="flex min-h-[4.75rem] flex-col items-center justify-center gap-1.5 border border-gray-300 bg-white p-2 text-center text-sm sm:min-h-24 sm:gap-2">
-                                @if($o['img'])<img src="{{ $o['img'] }}" alt="" width="36" height="36" class="size-9 object-contain">@elseif($o['svg'])<span class="text-brand-blue">{!! $o['svg'] !!}</span>@else<span class="text-3xl">{{ $o['icon'] }}</span>@endif
+                                @if($o['img'])<img src="{{ $o['img'] }}" alt="" width="50" height="50" class="size-10 object-contain sm:size-[50px]">@elseif($o['svg'])<span class="text-brand-blue">{!! $o['svg'] !!}</span>@else<span class="text-3xl">{{ $o['icon'] }}</span>@endif
                                 {{ $o['label'] }}
                             </span>
                         @endforeach
@@ -41,13 +41,13 @@
             <template x-if="!onForm && step">
                 <fieldset :class="touched && 'animate-fade-up'" :key="i">
                     <legend class="w-full text-center text-[0.95rem] font-medium" x-text="step.question"></legend>
-                    <p class="mt-0.5 text-center text-[0.65rem] font-medium uppercase tracking-[0.16em] text-ink-soft" x-show="i > 0" x-text="'Question ' + (i + 1) + ' of ' + total"></p>
+                    <p class="mt-0.5 text-center text-[0.65rem] font-medium uppercase tracking-[0.16em] text-ink-soft" x-show="i > 0" x-text="'Question ' + (pos + 1) + ' of ' + total"></p>
                     <div x-show="step.type === 'tiles'" class="mx-auto mt-3 grid max-w-md gap-2 sm:gap-2.5" :style="{ gridTemplateColumns: 'repeat(' + Math.min(4, step.options.length) + ', minmax(0, 1fr))' }">
                         <template x-for="(o, idx) in step.options" :key="o.label">
                             <button type="button" @click="pick(o.label)" :data-autofocus="idx === 0 ? '' : null"
                                     class="flex min-h-[4.75rem] flex-col items-center justify-center gap-1.5 border bg-white p-2 text-center text-sm transition hover:border-brand-gold hover:shadow-md sm:min-h-24 sm:gap-2"
                                     :class="answers[step.key] === o.label ? 'border-brand-gold ring-2 ring-brand-gold/40' : 'border-gray-300'" :aria-pressed="answers[step.key] === o.label">
-                                <img x-show="o.img" :src="o.img" alt="" width="36" height="36" class="size-9 object-contain">
+                                <img x-show="o.img" :src="o.img" alt="" width="50" height="50" class="size-10 object-contain sm:size-[50px]">
                                 <span x-show="!o.img && o.svg" class="text-brand-blue" x-html="o.svg" aria-hidden="true"></span>
                                 <span x-show="!o.img && !o.svg" class="text-3xl" x-text="o.icon" aria-hidden="true"></span>
                                 <span x-text="o.label"></span>

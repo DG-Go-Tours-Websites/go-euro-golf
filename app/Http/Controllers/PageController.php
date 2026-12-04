@@ -93,8 +93,11 @@ class PageController extends Controller
         $packages = Package::published()->whereIn('slug', $slugs)->with(['tourType', 'images'])->get()
             ->sortBy(fn ($p) => array_search($p->slug, $slugs, true))->values();
 
-        // the hero holds the H1 (the source page's headline, data.hero.title) and its intro
-        return view('pages.content', [
+        // the hero holds the H1 (the source page's headline, data.hero.title) and its intro. A page whose source layout is
+        // not plain text has its own view, pages/content-{slug} (e.g. why-book-with-us); otherwise pages/content.
+        $view = view()->exists('pages.content-'.$page->slug) ? 'pages.content-'.$page->slug : 'pages.content';
+
+        return view($view, [
             'page' => $page, 'content' => self::content($page), 'hero' => $page->data['hero'] ?? [], 'packages' => $packages,
             'seo' => Seo::make($page->seo_title ?: $page->title, $page->meta_description, ['image' => $page->og_image, 'noindex' => $page->noindex, 'breadcrumbs' => $crumbs]),
         ]);

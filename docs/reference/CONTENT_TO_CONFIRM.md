@@ -44,7 +44,7 @@ Everything that needs the owner's input before launch. The site is a copy of goe
 - Meet Our Team (`/meet-our-team`): the source has no team page; the platform page is kept, **noindex and not in the menus**, with six `[PLACEHOLDER]` cards (Admin > Team). [CONFIRM: add real people or leave hidden]
 
 ## 6. Forms and quiz
-- The survey copies the source's questions in order. The source also has follow-up questions shown only for some answers ("Is there an area of Ireland you would like to prioritize?" -> Southern / West / East Ireland; "Would you like to try here?" -> Scotland / Wales / England / Northern Ireland). The platform quiz is linear, so they are left out. [CONFIRM: add them as normal questions in Admin > Hero quiz?]
+- The survey copies the source's questions in order. The source also has follow-up questions shown only for some answers ("Is there an area of Ireland you would like to prioritize?" -> Southern / West / East Ireland; "Would you like to try here?" -> Scotland / Wales / England / Northern Ireland). Done 2026-12-04: they are conditional steps, as on the source. Note: on the source the West and East Ireland options save each other's value (a source bug); here each saves the area it shows.
 - The home page hero follows the source design ("Where to play" + "Discover Golf Trips"), so the survey card is not in the home hero (it is on every country, course, package, hub and inner page, and every "Get a Quote" button opens the form). [CONFIRM: add the survey to the home hero for Google Ads traffic?]
 
 ## 7. Photos and videos

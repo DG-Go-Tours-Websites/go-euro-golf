@@ -4,6 +4,7 @@
 
 @section('content')
 <p class="mb-5 text-ink-soft max-w-3xl">These are the questions shown in the "Start your adventure" box, in order. The contact-details form is always the final step. Tick answers go forward automatically; dropdowns have a Next button. Lower order numbers come first.
+    A step with a <strong>Show only when</strong> rule is a follow-up: it appears only for that answer (e.g. "Would you like to try here?" only after UK) and is skipped otherwise. Icons are an emoji or a site image path such as /images/quiz/ireland.png.
     The <strong>answer key</strong> names the answer in enquiries and in GoHighLevel, so it cannot be changed after creation.</p>
 
 <div class="space-y-6">
@@ -16,6 +17,11 @@
             <div><label class="field-label" for="s{{ $step->id }}q">Question <span class="text-ink-soft font-normal">(key: {{ $step->key }})</span></label><input id="s{{ $step->id }}q" name="question" value="{{ $step->question }}" class="field-input" maxlength="200" required></div>
             <div><label class="field-label" for="s{{ $step->id }}t">Answer style</label><select id="s{{ $step->id }}t" name="type" class="field-input"><option value="tiles" @selected($step->type === 'tiles')>Tiles</option><option value="dropdown" @selected($step->type === 'dropdown')>Dropdown</option></select></div>
         </div>
+        <div class="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr] items-end">
+            <div><label class="field-label" for="s{{ $step->id }}c">Show only when the answer to</label>
+                <select id="s{{ $step->id }}c" name="show_if_key" class="field-input"><option value="">(always show this step)</option>@foreach($steps->where('id', '!=', $step->id) as $other)<option value="{{ $other->key }}" @selected($step->show_if_key === $other->key)>{{ \Illuminate\Support\Str::limit($other->question, 60) }}</option>@endforeach</select></div>
+            <div><label class="field-label" for="s{{ $step->id }}v">is (answer text, exactly)</label><input id="s{{ $step->id }}v" name="show_if_value" value="{{ $step->show_if_value }}" class="field-input" maxlength="120" placeholder="e.g. Ireland"></div>
+        </div>
         <label class="inline-flex items-center gap-2 font-bold mt-3"><input type="checkbox" name="is_active" value="1" class="h-5 w-5 accent-brand-red" @checked($step->is_active)> Step is active</label>
 
         <h3 class="font-bold mt-4 mb-2">Answer options</h3>
@@ -23,7 +29,7 @@
             <div class="flex flex-wrap items-end gap-2 mb-2">
                 <input type="hidden" :name="'options[' + i + '][id]'" :value="o.id">
                 <div class="w-16"><label class="field-label text-xs" :for="'o' + {{ $step->id }} + '-' + i + 's'">Order</label><input :id="'o' + {{ $step->id }} + '-' + i + 's'" type="number" min="0" class="field-input" :name="'options[' + i + '][sort]'" x-model="o.sort"></div>
-                <div class="w-20"><label class="field-label text-xs" :for="'o' + {{ $step->id }} + '-' + i + 'i'">Icon</label><input :id="'o' + {{ $step->id }} + '-' + i + 'i'" class="field-input" :name="'options[' + i + '][icon]'" x-model="o.icon" maxlength="10" placeholder="emoji"></div>
+                <div class="w-64"><label class="field-label text-xs" :for="'o' + {{ $step->id }} + '-' + i + 'i'">Icon (emoji or image path)</label><div class="flex items-center gap-2"><img x-show="(o.icon || '').startsWith('/')" :src="o.icon" alt="" class="size-9 shrink-0 object-contain"><input :id="'o' + {{ $step->id }} + '-' + i + 'i'" class="field-input" :name="'options[' + i + '][icon]'" x-model="o.icon" maxlength="200" placeholder="/images/quiz/... or emoji"></div></div>
                 <div class="flex-1 min-w-40"><label class="field-label text-xs" :for="'o' + {{ $step->id }} + '-' + i + 'l'">Answer text</label><input :id="'o' + {{ $step->id }} + '-' + i + 'l'" class="field-input" :name="'options[' + i + '][label]'" x-model="o.label" maxlength="80"></div>
                 <label class="inline-flex items-center gap-1 text-sm font-bold pb-3"><input type="checkbox" value="1" class="accent-brand-red" :name="'options[' + i + '][is_active]'" :checked="o.is_active" @change="o.is_active = $event.target.checked"> On</label>
                 <button type="button" class="btn btn-outline btn-sm mb-1" @click="remove(i)">Remove</button>

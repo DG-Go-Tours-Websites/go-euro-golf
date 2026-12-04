@@ -12,7 +12,7 @@
         @include('partials.geg.heading', ['eyebrow' => 'Play the extraordinary.', 'title' => 'Explore Our', 'accent' => $type->name.'s', 'id' => 'tier-title'])
         @if($type->description)<div class="geg-prose mx-auto mt-6 max-w-3xl text-center">{!! $type->description !!}</div>@endif
         @if($packages->isNotEmpty())
-            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-10 grid gap-2.5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
                 @foreach($packages as $p)<x-geg-package-card :package="$p"/>@endforeach
             </div>
         @else

@@ -20,12 +20,15 @@ The token names come from the platform (so every view keeps working); the values
 | `--color-error` | `#B42318` | form errors |
 | `--font-display` | Italiana (one weight, `@fontsource/italiana`) | headings (weight 400) |
 | `--font-sans` | Jost (variable, `@fontsource-variable/jost`), base weight 350 | body, buttons, labels |
+| `--font-nav` | Lexend Deca 500 (`@fontsource/lexend-deca`) | header menu items (17px) |
+| `--font-eyebrow` | DM Sans 400/500/600 (`@fontsource/dm-sans`) | home hero eyebrow (16px), Golf Courses mega menu labels |
+| `--font-code-label` | JetBrains Mono 600 (`@fontsource/jetbrains-mono`) | "Explore all golf courses" button in the Golf Courses mega menu (as on the source) |
 | `--radius-card` | `.25rem` | cards (the source is nearly square) |
 
 Contrast (WCAG AA): gold on white is 2.3:1, so gold is never used for text on light backgrounds; use `text-brand-blue` (dark gold) there.
 
 ## Component classes (`@layer components`)
-`.btn` + `.btn-primary` (gold, navy text) `| .btn-gold | .btn-white | .btn-outline | .btn-outline-light`, `.btn-sm` / `.btn-lg` (2px radius, uppercase, letter-spaced); `.field-label`, `.field-input`, `.field-error`; `.geg-eyebrow` (small uppercase label with a leading rule, `on-dark` = gold), `.geg-h2` (section title), `.geg-accent` (gold italic accent words, `on-dark`), `.geg-prose` (rich text), `.geg-tab` (golf course tab text: small uppercase sub-headings with a gold rule, square gold bullets), `.geg-marquee` (endless course-name ticker), `.flag-rule` (thin gold line), `.container-x`, `.home-sec` (90px / 60px section padding from tablet up), `.mobile-center`.
+`.btn` + `.btn-primary` (gold, navy text) `| .btn-gold | .btn-white | .btn-outline | .btn-outline-light`, `.btn-sm` / `.btn-lg` (2px radius, uppercase, letter-spaced); `.field-label`, `.field-input`, `.field-error`; `.geg-eyebrow` (section eyebrow as on the source: DM Sans 14px / 400, 1.2px tracking, uppercase, gold, then a 70px gold gradient rule; gold on cream is below AA, kept at the owner's request), `.geg-h2` (section title: Italiana 600, 60px navy #181E2E, `-54|45|42`, `-deep`), `.geg-accent` (gold #D5A24B italic accent words on every background), `.geg-desc` (description: Jost 300 18px navy, `on-dark`), `.geg-hero-title` / `.geg-hero-intro` (inner hero H1 60px / intro 18px), `.geg-prose` (rich text), `.geg-tab` (golf course tab text: small uppercase sub-headings with a gold rule, square gold bullets), `.geg-marquee` (endless course-name ticker), `.flag-rule` (thin gold line), `.container-x`, `.home-sec` (90px / 60px section padding from tablet up), `.mobile-center`.
 
 ## Section partials (`resources/views/partials/geg`)
 `heading`, `hero` (photo/video + H1 + survey + ticker), `ticker`, `why`, `reviews`, `experience`, `how`, `travel-band`, `savings`, `moments`, `faq`, `contact-today`. Use them instead of writing a section again; the landing page section types (`landing/sections/*`) wrap them.
@@ -47,9 +50,9 @@ Contrast (WCAG AA): gold on white is 2.3:1, so gold is never used for text on li
 ## Heading scale
 | Level | Size (mobile / desktop) | Use |
 |---|---|---|
-| Home H1 | 42px / 80px, uppercase, last word gold italic | home hero |
-| Page H1 | 32px / 58px, last words gold italic | every other hero |
-| Section H2 (`.geg-h2`) | 36px / 48px (why blocks 42px) | section titles via `partials/geg/heading` |
+| Home H1 | 42px / 82px, weight 600, uppercase, last word gold italic | home hero |
+| Page H1 | 32px / 60px, weight 600, last words gold italic (course and package names 42px) | every other hero |
+| Section H2 (`.geg-h2`) | 36px / 60px, weight 600, navy (54px steps, savings, why travel, moments, FAQ; 45px content pages; 42px why blocks and course lists) | section titles via `partials/geg/heading` |
 | Card H3 | 17-24px | cards, steps |
 Avoid `!text-*` overrides on headings; change the base scale instead.
 

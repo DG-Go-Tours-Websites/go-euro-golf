@@ -403,5 +403,32 @@
         "artist": "GoEuroGolf",
         "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
         "license_url": ""
+    },
+    {
+        "slug": "geg-menu-strand",
+        "type": "owner",
+        "title": "the-strand-1-1024x575-1-6904c83c7c933.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/10/the-strand-1-1024x575-1-6904c83c7c933.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-contact",
+        "type": "owner",
+        "title": "GEG-Contact-Us-1st-section.webp",
+        "page": "https://goeurogolf.com/wp-content/uploads/2026/09/GEG-Contact-Us-1st-section.webp",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
+    },
+    {
+        "slug": "geg-why-contact",
+        "type": "owner",
+        "title": "Untitled-design-26.jpg",
+        "page": "https://goeurogolf.com/wp-content/uploads/2025/05/Untitled-design-26.jpg",
+        "artist": "GoEuroGolf",
+        "license": "Owned by GoEuroGolf (used with the owner's confirmation)",
+        "license_url": ""
     }
 ]

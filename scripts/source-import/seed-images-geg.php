@@ -34,6 +34,8 @@ $list = [
     'geg-courses-why' => '2025/03/Untitled-design-15.jpg',
     'geg-about' => '2026/09/GEG-About-Us.webp',
     'geg-about-2' => '2025/04/estoril_golf_course_portugal5.webp',
+    'geg-contact' => '2026/09/GEG-Contact-Us-1st-section.webp',
+    'geg-why-contact' => '2025/05/Untitled-design-26.jpg',
     'geg-dest-ireland' => '2025/11/1.jpg',
     'geg-dest-scotland' => '2024/03/Dundonald-2nd-8416-web-min.jpg',
     'geg-dest-portugal' => '2025/12/day-3-2.webp',
@@ -51,6 +53,8 @@ $list = [
     'geg-menu-england' => '2025/04/home-1024x576.jpg',
     'geg-menu-wales' => '2026/09/nordic-links-ChFFWMfk-1024x707.webp',
     'geg-menu-spain' => '2026/02/spain-1024x683.png',
+    // About Us mega menu, first card ("Explore Ireland"); the other two cards use geg-menu-scotland
+    'geg-menu-strand' => '2025/10/the-strand-1-1024x575-1-6904c83c7c933.webp',
 ];
 $dir = __DIR__.'/../../database/seed-images/';
 // Optional arguments = only these stems (their credits are merged into the existing credits.json)

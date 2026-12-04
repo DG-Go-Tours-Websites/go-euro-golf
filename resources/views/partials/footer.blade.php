@@ -54,6 +54,6 @@
     <div class="container-x flex items-center justify-between gap-3 py-2.5">
         <p class="hidden font-sans text-base font-medium sm:block">Find the Best Value <span class="font-display text-brand-gold">Golf Trip</span></p>
         @if($tel)<a href="tel:{{ $tel }}" class="inline-flex items-center gap-2 text-sm sm:text-lg"><x-icon name="phone" class="size-4 text-brand-gold"/>{{ $site['phone_display'] ?: $site['phone'] }}</a>@endif
-        <button type="button" class="btn btn-primary btn-sm" @click="$store.modal.show()">Enquire Now <x-icon name="arrow-right" class="size-3.5"/></button>
+        <button type="button" class="btn btn-primary btn-on-dark btn-sm" @click="$store.modal.show()">Enquire Now <x-icon name="arrow-right" class="size-3.5"/></button>
     </div>
 </div>

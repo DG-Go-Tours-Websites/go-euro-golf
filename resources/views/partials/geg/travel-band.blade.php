@@ -4,7 +4,7 @@
     @if($bg)<x-picture :path="$bg->path" alt="" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full object-cover"/>@endif
     <div class="absolute inset-0 -z-10 bg-brand-navy-dark/70" aria-hidden="true"></div>
     <div class="container-x">
-        @include('partials.geg.heading', ['eyebrow' => 'How it works', 'title' => 'Why Travel With Us?', 'dark' => true, 'id' => 'travel-title',
+        @include('partials.geg.heading', ['size' => 54, 'eyebrow' => 'How it works', 'title' => 'Why Travel With Us?', 'dark' => true, 'id' => 'travel-title', 'dw' => 959,
             'text' => 'Travel with confidence knowing that Go Euro Golf offers exclusive access to premier golf courses, personalized itineraries, and exceptional customer service. Experience the convenience and luxury of guided tours tailored to your preferences and budget.'])
         <dl class="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
             @foreach([[214, 'Irish Locations'], [149, 'Private Tours'], [12, 'Personal Advisors'], [24, 'Hour Support']] as [$n, $label])
@@ -14,6 +14,6 @@
                 </div>
             @endforeach
         </dl>
-        <div class="mt-10 border-t border-white/20 pt-8 text-center"><button type="button" class="btn btn-primary" @click="$store.modal.show()">Get Quote Now <x-icon name="arrow-right" class="size-4"/></button></div>
+        <div class="mt-10 border-t border-white/20 pt-8 text-center"><button type="button" class="btn btn-primary btn-on-dark" @click="$store.modal.show()">Get Quote Now <x-icon name="arrow-right" class="size-4"/></button></div>
     </div>
 </section>

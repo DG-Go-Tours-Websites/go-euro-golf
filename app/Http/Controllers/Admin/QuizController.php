@@ -33,15 +33,19 @@ class QuizController extends AdminController
             'question' => ['required', 'string', 'max:200'],
             'type' => ['required', 'in:tiles,dropdown'],
             'sort' => ['nullable', 'integer', 'min:0'],
+            // conditional step: shown only when the answer to another step is this value
+            'show_if_key' => ['nullable', 'string', 'exists:quiz_steps,key', 'not_in:'.$step->key],
+            'show_if_value' => ['nullable', 'required_with:show_if_key', 'string', 'max:120'],
             'options' => ['nullable', 'array', 'max:20'],
             'options.*.id' => ['nullable', 'integer'],
             'options.*.is_active' => ['nullable'],
             'options.*.label' => ['nullable', 'string', 'max:80'],
-            'options.*.icon' => ['nullable', 'string', 'max:10'],
+            'options.*.icon' => ['nullable', 'string', 'max:200', 'regex:#^(/[A-Za-z0-9_/.-]+|[^<>"/]{1,10})$#u'],   // emoji or a site image path (/images/quiz/...)
             'options.*.sort' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        $step->update(['question' => $data['question'], 'type' => $data['type'], 'sort' => $data['sort'] ?? 0, 'is_active' => $request->boolean('is_active')]);
+        $step->update(['question' => $data['question'], 'type' => $data['type'], 'sort' => $data['sort'] ?? 0, 'is_active' => $request->boolean('is_active'),
+            'show_if_key' => $data['show_if_key'] ?? null, 'show_if_value' => filled($data['show_if_key'] ?? null) ? $data['show_if_value'] : null]);
 
         $keep = [];
         foreach ($data['options'] ?? [] as $row) {

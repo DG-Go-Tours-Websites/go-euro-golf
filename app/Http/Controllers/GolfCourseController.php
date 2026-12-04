@@ -18,6 +18,33 @@ use App\Support\Text;
  */
 class GolfCourseController extends Controller
 {
+    /**
+     * Country course pages: the courses goeurogolf.com lists, in its order (checked 2026-12-04); a country with a list shows
+     * only those. Card photos: course-cards.json via source:import --only=course-cards.
+     */
+    public const COURSE_LISTS = [
+        'ireland' => [
+            'killeen-castle-golf-club', 'castlerock-golf-club', 'ardglass-golf-club',
+            'portstewart-golf-club', 'royal-county-down-golf-club', 'royal-portrush-golf-club',
+            'county-louth-golf-club-baltray', 'portmarnock-golf-club', 'portmarnock-resort-and-jameson-golf-links',
+            'royal-dublin-golf-club', 'the-european-golf-club', 'the-island-golf-club',
+            'ballybunion-cashen-course', 'adare-manor-golf-club', 'dooks-golf-links',
+            'lahinch-golf-club', 'old-head-of-kinsale-golf-club', 'tralee-golf-club',
+            'trump-international-doonbeg', 'waterville-golf-club', 'killarney-golf-and-fishing-club',
+            'ballybunion-old-course', 'ballyliffin-golf-club', 'county-sligo-golf-club',
+            'donegal-golf-club', 'enniscrone-golf-club', 'narin-and-portnoo-golf-club',
+            'portsalon-golf-club', 'rosapenna-golf-resort',
+        ],
+        'scotland' => [
+            'royal-aberdeen-golf-club-balgownie-course', 'cruden-bay-golf-club', 'prestwick-golf-club',
+            'north-berwick-golf-club-west-links', 'kingsbarns-golf-links', 'carnoustie-golf-links-championship-course',
+            'royal-dornoch-golf-club', 'the-old-course-at-st-andrews',
+        ],
+    ];
+
+    /** Country course pages whose hero course strip sits flush on the hero's bottom edge (owner's request 2026-12-04). */
+    public const FLUSH_TICKER = ['ireland', 'scotland', 'england', 'wales', 'portugal', 'spain'];
+
     public function index()
     {
         $page = Page::byKey('golf-courses');
@@ -37,6 +64,11 @@ class GolfCourseController extends Controller
         $destination = Destination::where('slug', $country)->where('is_active', true)->firstOrFail();
         $page = Page::where('key', "courses-{$destination->slug}")->first();
         $courses = GolfCourse::active()->where('destination_id', $destination->id)->get();
+        if ($list = self::COURSE_LISTS[$destination->slug] ?? null) {
+            // the source's list in its order, then courses added in the admin (no source_url); other imported courses are left out, as on the source
+            $courses = $courses->filter(fn ($c) => in_array($c->slug, $list, true) || ! $c->source_url)
+                ->sortBy(fn ($c) => ($i = array_search($c->slug, $list, true)) === false ? PHP_INT_MAX : $i)->values();
+        }
         $title = $page?->title ?: $destination->name.' Golf Courses';
 
         return view('golf-courses.country', [

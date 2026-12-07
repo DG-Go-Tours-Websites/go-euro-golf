@@ -18,7 +18,7 @@
             @foreach($destinations as $d)
                 @php $m = \App\Models\Media::byStem('geg-dest-'.$d->slug) ?? \App\Models\Media::forPath($d->image); @endphp
                 <li>
-                    <a href="{{ route('destinations.show', $d->slug) }}" class="group relative block h-[24rem] overflow-hidden bg-brand-navy text-white">
+                    <a href="{{ route('destinations.show', $d->slug) }}" class="group relative block h-[24rem] lg:h-[500px] overflow-hidden bg-brand-navy text-white">
                         @if($m)<x-picture :path="$m->path" alt="" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"/>@endif
                         <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></span>
                         <span class="absolute inset-x-6 bottom-6">

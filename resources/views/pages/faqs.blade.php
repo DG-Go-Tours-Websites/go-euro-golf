@@ -9,7 +9,7 @@
         <h2 class="sr-only">Questions and answers</h2>
         <div class="space-y-3">
             @foreach($faqs as $faq)
-                <x-faq-item :question="$faq->question" :open="$loop->first">{!! \App\Support\Html::clean(str_starts_with(trim($faq->answer), '<') ? $faq->answer : '<p>'.e($faq->answer).'</p>') !!}</x-faq-item>
+                <x-faq-item :question="$faq->question" :icon="['golf-hole', 'coins', 'quote', 'user', 'flash'][$loop->index % 5]" :open="$loop->first">{!! \App\Support\Html::clean(str_starts_with(trim($faq->answer), '<') ? $faq->answer : '<p>'.e($faq->answer).'</p>') !!}</x-faq-item>
             @endforeach
         </div>
     @endif

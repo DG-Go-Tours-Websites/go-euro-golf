@@ -6,8 +6,8 @@
     $button = $button ?? ['Browse all golf courses', route('golf-courses.index')];
 @endphp
 <section class="home-sec bg-white py-16" aria-labelledby="why-title">
-    <div class="container-x grid items-center gap-10 lg:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_660px] lg:gap-16">
-        <div class="relative aspect-[4/4] {{ ! empty($hidePhotoOnPhone) ? 'hidden md:block' : '' }} overflow-hidden bg-brand-mist sm:aspect-[5/4] lg:aspect-square">
+    <div class="container-x grid items-center gap-10 lg:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_660px] lg:gap-16 xl:gap-x-[60px]">
+        <div class="relative aspect-[4/4] {{ ! empty($hidePhotoOnPhone) ? 'hidden md:block' : '' }} overflow-hidden bg-brand-mist sm:aspect-[5/4] lg:aspect-square xl:aspect-auto xl:h-[619px]">
             @if($photo)<x-picture :path="$photo->path" alt="" sizes="(min-width: 1024px) 40vw, 92vw" class="absolute inset-0 h-full w-full object-cover"/>@endif
             <p class="absolute bottom-6 left-6 inline-flex items-center gap-3 text-[0.68rem] uppercase tracking-[0.2em] text-white [text-shadow:0_1px_6px_rgb(0_0_0/.6)]"><span class="h-px w-8 bg-white/80"></span>789 people are enjoying this trip!</p>
         </div>

@@ -68,10 +68,10 @@
         @include('partials.geg.heading', ['eyebrow' => 'The course collection', 'title' => 'Courses worth crossing', 'accent' => 'a continent for.', 'id' => 'collection-title',
             'text' => 'A considered edit of storied links, remote northern outposts and defining continental venues.'])
         <ul class="geg-peek mt-10 grid gap-px sm:grid-cols-2 lg:grid-cols-3" data-carousel="md">
-            @foreach(\App\Http\Controllers\HomeController::COLLECTION as $slug => [$place, $name, $facts, $stem])
-                @php $c = $courses[$slug] ?? null; $m = \App\Models\Media::byStem($stem); @endphp
+            @foreach(\App\Http\Controllers\HomeController::COLLECTION as $slug => [$place, $name, $facts, $collStem])
+                @php $c = $courses[$slug] ?? null; $m = \App\Models\Media::byStem($collStem); @endphp
                 <li>
-                    <a href="{{ $c ? $c->url() : route('golf-courses.index') }}" class="group relative block h-[22rem] overflow-hidden bg-brand-navy text-white">
+                    <a href="{{ $c ? $c->url() : route('golf-courses.index') }}" class="group relative block h-[22rem] lg:h-[500px] overflow-hidden bg-brand-navy text-white">
                         @if($m)<x-picture :path="$m->path" alt="" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 92vw" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"/>@endif
                         <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></span>
                         <span class="absolute inset-x-6 bottom-6">

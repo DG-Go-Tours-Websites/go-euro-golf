@@ -56,7 +56,7 @@
         <button type="button" class="btn btn-primary mt-8" @click="$store.modal.show()">Request A Quote</button>
         @if($tel)
             <p class="mt-6 text-lg">Consult with our Travel Specialists at</p>
-            <p class="mt-1"><a href="tel:{{ $tel }}" class="font-display text-[30px] leading-[40px] text-brand-blue hover:underline md:text-[42px] md:leading-[49px]">{{ $site['phone_display'] ?: $site['phone'] }}</a></p>
+            <p class="mt-1"><a href="tel:{{ $tel }}" class="font-phone font-normal text-[30px] leading-[40px] text-[#D5A24B] hover:underline md:text-[42px] md:leading-[49px]">{{ $site['phone_display'] ?: $site['phone'] }}</a></p>
         @endif
     </div>
 </section>

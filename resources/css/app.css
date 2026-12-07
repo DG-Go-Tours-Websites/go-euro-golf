@@ -59,6 +59,13 @@
     font-weight: 300;
     src: url('@fontsource/lexend-deca/files/lexend-deca-latin-300-normal.woff2') format('woff2');
 }
+@font-face { /* phone number in "Contact Us Today" (owner's request 2026-12-07) */
+    font-family: 'Spectral';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url('@fontsource/spectral/files/spectral-latin-400-normal.woff2') format('woff2');
+}
 @font-face {
     font-family: 'DM Sans';
     font-style: normal;
@@ -111,6 +118,7 @@
     --font-display: 'Italiana', Georgia, 'Times New Roman', serif;
     --font-nav: 'Lexend Deca', ui-sans-serif, system-ui, sans-serif;
     --font-eyebrow: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-phone: 'Spectral', Georgia, 'Times New Roman', serif;
     --font-code-label: 'JetBrains Mono', ui-monospace, monospace;
     --font-pager: 'Roboto Slab', Georgia, serif;
 

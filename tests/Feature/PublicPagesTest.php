@@ -103,6 +103,52 @@ class PublicPagesTest extends TestCase
         $this->assertStringContainsString('Stay <em class="geg-accent">Connected</em>', $html);
     }
 
+    public function test_price_guarantee_and_press_pages_have_the_source_call_to_action_buttons(): void
+    {
+        $html = $this->get('/price-guarantee')->assertOk()->getContent();
+        $at = fn (string $h, string $needle) => strpos($h, $needle);
+        $this->assertTrue($at($html, 'Explore Packages') > $at($html, 'Ready to Book Your Dream Golf Vacation?'));
+        $this->assertTrue($at($html, 'Contact HR') > $at($html, 'Explore Packages'));
+        $this->assertStringContainsString('href="'.route('golf-courses.index').'" class="btn-serif', $html);
+        $this->assertStringNotContainsString('Get A Quote</button></p>', $html, 'the generic Get A Quote is replaced by the page buttons');
+
+        $html = $this->get('/press')->assertOk()->getContent();
+        $media = $at($html, 'Media Kit</h2>');
+        $this->assertTrue($at($html, 'Download Media Kit') > $media && $at($html, 'Download Media Kit') < $at($html, 'In the News</h2>'), 'Download Media Kit sits under Media Kit');
+        $stay = $at($html, 'Stay Connected</h2>');
+        $follow = $at($html, 'Follow Us on Social Media');
+        $this->assertTrue($follow > $stay && $at($html, 'Subscribe to Our Newsletter') > $follow, 'the two buttons sit under Stay Connected, in order');
+        $this->assertTrue($at($html, 'Thank you for your interest') > $at($html, 'Subscribe to Our Newsletter'), 'the closing thank-you follows the buttons, as on the source');
+    }
+
+    public function test_careers_and_supplier_pages_follow_the_source_layouts(): void
+    {
+        // Careers: hero, why work, the navy How To Apply band, current openings, experience, how, reviews (no Contact Us Today)
+        $html = $this->get('/careers')->assertOk()->getContent();
+        $order = ['<h1', 'id="work-title"', 'id="apply-title"', 'id="openings-title"', 'id="experience-title"', 'id="how-title"', 'aria-label="Guest reviews"'];
+        $positions = array_map(fn ($n) => strpos($html, $n), $order);
+        $this->assertNotContains(false, $positions);
+        $sorted = $positions;
+        sort($sorted);
+        $this->assertSame($sorted, $positions, 'careers sections are in the source order');
+        $this->assertStringContainsString('View Open Positions', $html);
+        $this->assertStringNotContainsString('id="contact-today-title"', $html);
+
+        // Become a Supplier: five blocks then the dark Contact Us Today; no experience / how / reviews
+        $html = $this->get('/becoming-a-supplier')->assertOk()->getContent();
+        $order = ['<h1', 'id="partner-title"', 'id="ideal-title"', 'id="apply-title"', 'id="touch-title"', 'id="contact-today-title"'];
+        $positions = array_map(fn ($n) => strpos($html, $n), $order);
+        $this->assertNotContains(false, $positions);
+        $sorted = $positions;
+        sort($sorted);
+        $this->assertSame($sorted, $positions, 'supplier sections are in the source order');
+        foreach (['id="experience-title"', 'id="how-title"', 'aria-label="Guest reviews"'] as $gone) {
+            $this->assertStringNotContainsString($gone, $html);
+        }
+        $this->assertStringNotContainsString('email protected', $html);   // the stored text's Cloudflare placeholder is replaced by the site email
+        $this->assertStringContainsString('mailto:'.\App\Models\Setting::get('email'), $html);
+    }
+
     public function test_why_book_page_follows_the_source_layout(): void
     {
         $html = $this->get('/why-book-with-us')->assertOk()->getContent();

@@ -87,7 +87,7 @@
     </div>
 </section>
 
-@include('partials.geg.why', ['title' => 'Discover Unforgettable Golf', 'accent' => 'Adventures Across Europe',
+@include('partials.geg.why', ['hidePhotoOnPhone' => true, 'title' => 'Discover Unforgettable Golf', 'accent' => 'Adventures Across Europe',
     'text' => 'Welcome to Go Euro Golf, where exceptional golf meets unforgettable European escapes. We create tailor-made golf journeys for discerning travellers, combining access to some of Europe’s most prestigious courses with carefully selected hotels, experiences, and seamless arrangements. From iconic links along the Atlantic coast to world-class courses surrounded by breathtaking landscapes, every detail is thoughtfully curated around the way you want to travel.',
     'points' => ['World-Class Courses', 'Tailor-Made Journeys', 'Premium Accommodation', 'Seamless Planning', 'Exceptional Experiences', 'Personalised Service']])
 

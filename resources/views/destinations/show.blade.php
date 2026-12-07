@@ -38,7 +38,7 @@
 </section>
 
 @if($destination->why_title)
-    @include('partials.geg.why', ['stem' => 'geg-country-why', 'title' => $whyTitle, 'accent' => $whyAccent,
+    @include('partials.geg.why', ['hidePhotoOnPhone' => true, 'stem' => 'geg-country-why', 'title' => $whyTitle, 'accent' => $whyAccent,
         'text' => trim(strip_tags((string) $destination->description)), 'points' => \App\Support\Text::lines($destination->why_points)])
 @endif
 

@@ -50,7 +50,7 @@
         <p class="rounded-lg bg-red-50 border border-brand-red text-brand-red-dark font-bold p-3" role="alert">Please check the highlighted fields below.</p>
     @endif
 
-    <div class="grid {{ $compact ? 'gap-3' : 'gap-4' }} sm:grid-cols-2">
+    <div class="grid {{ $compact ? 'grid-cols-2 gap-3' : 'gap-4' }} sm:grid-cols-2">
         <x-form-field name="first_name" label="First name" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="given-name"/>
         <x-form-field name="last_name" label="Last name" :form-id="$formId" :hide-label="$compact" :bag="$bag" required autocomplete="family-name"/>
     </div>
@@ -62,9 +62,9 @@
     </div>
 
     @if($extras)
-        <div class="grid gap-4 sm:grid-cols-3">
-            <x-form-field name="time_of_year" type="select" label="Time of year" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="['Spring' => 'Spring', 'Summer' => 'Summer', 'Autumn' => 'Autumn', 'Winter' => 'Winter']"/>
-            <x-form-field name="group_size" type="select" label="Group size" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="array_combine(array_merge(range(1, 20), ['21+']), array_merge(range(1, 20), ['21+']))"/>
+        <div class="grid {{ $compact ? 'grid-cols-3 gap-2 [&_.field-input]:!px-2.5' : 'gap-4 sm:grid-cols-3' }}">
+            <x-form-field name="time_of_year" type="select" :label="$compact ? 'Season' : 'Time of year'" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="['Spring' => 'Spring', 'Summer' => 'Summer', 'Autumn' => 'Autumn', 'Winter' => 'Winter']"/>
+            <x-form-field name="group_size" type="select" :label="$compact ? 'People' : 'Group size'" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="array_combine(array_merge(range(1, 20), ['21+']), array_merge(range(1, 20), ['21+']))"/>
             <x-form-field name="nights" type="select" label="Nights" :form-id="$formId" :hide-label="$compact" :bag="$bag" :options="collect([...range(1, 20), '21+'])->mapWithKeys(fn ($n) => [(string) $n => (string) $n])->all()"/>
         </div>
     @endif

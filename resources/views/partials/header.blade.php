@@ -241,17 +241,17 @@
                             </ul>
                             {{-- Discover More --}}
                             <div class="w-56 shrink-0 xl:ml-[45px] xl:w-[284px]">
-                                <p class="flex items-center gap-1.5 border-b border-ink/10 pb-4 pt-6 font-display text-[22px] font-semibold italic tracking-[1px] text-brand-navy-dark">
+                                <p class="flex items-center gap-[5px] border-b border-ink/10 pb-3 font-display text-[22px] font-semibold italic tracking-[1px] text-brand-navy-dark">
                                     <svg class="size-5 shrink-0 text-brand-orange" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">@foreach([4, 10, 16] as $dy)@foreach([4, 10, 16] as $dx)<circle cx="{{ $dx }}" cy="{{ $dy }}" r="1.6"/>@endforeach @endforeach</svg>
                                     Discover More
                                 </p>
-                                <ul class="mt-4">
+                                <ul class="mt-[25px]">
                                     @foreach($aboutLinks as [$lTitle, $lUrl, $lIcon])
                                         <li>
-                                            <a href="{{ $lUrl }}" class="group flex items-center gap-3 py-3 pl-1 pr-1 xl:gap-[21px] xl:pl-[11px] xl:pr-3" @click="menu = null">
+                                            <a href="{{ $lUrl }}" class="group flex items-center gap-3 py-3 pl-1 pr-1 xl:gap-[21px] xl:pl-[11px] xl:pr-[13px]" @click="menu = null">
                                                 <svg class="size-5 shrink-0 text-brand-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $aboutIcons[$lIcon] !!}</svg>
-                                                <span class="flex-1 font-display text-base font-semibold leading-[1.2] text-ink group-hover:text-brand-blue xl:text-lg">{{ $lTitle }}</span>
-                                                <svg class="size-4 shrink-0 text-brand-gold transition group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+                                                <span class="relative top-0.5 flex-1 font-display text-base font-semibold leading-[22px] text-ink group-hover:text-brand-blue xl:text-lg">{{ $lTitle }}</span>
+                                                <svg class="relative top-px size-4 shrink-0 text-brand-gold transition group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
                                             </a>
                                         </li>
                                     @endforeach

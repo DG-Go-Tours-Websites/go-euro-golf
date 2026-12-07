@@ -437,6 +437,15 @@ function initCounters() {
 }
 document.addEventListener('DOMContentLoaded', initCounters);
 
+// Date fields (Preferred travel date in the quiz, the popup and every enquiry form): the calendar opens on a click
+// anywhere on the field, not only on the calendar icon. (Compact forms switch text -> date on focus, so by the click the type is date.)
+document.addEventListener('click', (e) => {
+    const f = e.target;
+    if (f instanceof HTMLInputElement && f.type === 'date' && !f.readOnly && !f.disabled && typeof f.showPicker === 'function') {
+        try { f.showPicker(); } catch (_) { /* already open or not allowed: the native icon still works */ }
+    }
+});
+
 Alpine.start();
 
 /*

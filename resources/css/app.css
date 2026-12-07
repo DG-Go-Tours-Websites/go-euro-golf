@@ -259,6 +259,15 @@
     .btn-mono { display: inline-flex; align-items: center; justify-content: center; padding: 15px 30px; border: 1px solid #fff; border-radius: 3px; background: var(--color-brand-gold); color: #fff;
         font-family: var(--font-code-label); font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: 2px; text-transform: uppercase; transition: background-color .2s; }
     .btn-mono:hover { background: var(--color-brand-navy-dark); }
+    /* outlined on navy (Careers "View Open Positions" / "Contact HR"): transparent, white border and text */
+    .btn-mono-outline { background: transparent; }
+    .btn-mono-outline:hover { background: #fff; color: var(--color-brand-navy-dark); }
+    /* Italiana 22px / 600 buttons inside content pages (Price Guarantee, Press, Supplier), as on the source: gold fill or gold outline, 12px 24px */
+    .btn-serif { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border: 0; background: var(--color-brand-gold); color: #fff;
+        font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 22px; text-align: center; transition: background-color .2s, color .2s; }
+    .btn-serif:hover { background: var(--color-brand-navy-dark); color: #fff; }
+    .btn-serif-outline { border: 1px solid var(--color-brand-gold); background: transparent; color: var(--color-brand-blue); }
+    .btn-serif-outline:hover { background: var(--color-brand-gold); color: #fff; }
     /* Pager under the home "Signature Golf Trips" (the source's Elementor pagination, measured 2026-12-04):
        48px navy arrow boxes with a gold border and gold arrow (40% opacity when there is no page that way),
        38px number boxes: current = navy with white text, others = gold with navy text. */

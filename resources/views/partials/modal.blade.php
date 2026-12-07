@@ -12,7 +12,7 @@
             <span class="sr-only">Close</span><x-icon name="x" class="w-6 h-6"/>
         </button>
         <div class="p-5 sm:p-7">
-            <h2 id="modal-title" class="text-2xl pr-8" x-text="$store.modal.title"></h2>
+            <h2 id="modal-title" class="text-[min(4.7vw,19px)] leading-snug pr-8 sm:text-2xl" :class="$store.modal.title.length <= 40 && 'max-sm:whitespace-nowrap'" x-text="$store.modal.title"></h2>
             <p class="mt-1 text-ink-soft" x-text="$store.modal.subtitle"></p>
             <template x-if="$store.modal.open">
                 <div class="mt-5">

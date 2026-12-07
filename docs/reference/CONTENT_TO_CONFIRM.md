@@ -52,6 +52,9 @@ Everything that needs the owner's input before launch. The site is a copy of goe
 - The videos (`public/videos/hero.mp4` 11.9 MB, `banner.mp4` 9.4 MB) are hosted for the source on third-party domains (lovable.app). [CONFIRM: rights; compress to ~5 MB each with HandBrake for speed (they never load on phones)]
 - Package pages show the listing-card photo of each package plus one photo per itinerary day.
 
+## 7b. Become a Supplier contact email
+- [CONFIRM: the supplier contact email.] The source page "Get in Touch" paragraph shows a broken address ("suppliers@92.205.0.153"; our stored text had a Cloudflare placeholder). The page uses the site email (Admin > Site settings) for the link and for "Apply Now". Give the real supplier address if it differs.
+
 ## 8. Before launch
 - Run `php artisan source:import` on the server once (deploy.sh does it in the background) so every photo is downloaded.
 - Lighthouse on the live domain (docs/reference/SEO_CHECKLIST.md).

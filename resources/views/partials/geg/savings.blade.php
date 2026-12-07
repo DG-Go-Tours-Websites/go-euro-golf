@@ -16,7 +16,7 @@
             <p class="geg-desc geg-desc-ink mt-5 text-[0.95rem] leading-relaxed">Unlock insider strategies to maximise value on your next golf holiday. This exclusive guide reveals how to save on tee times, accommodation, and complete golf tour packages — without sacrificing luxury.</p>
             <ul class="mt-6 space-y-4 text-left">
                 @foreach($points as [$icon, $t, $d])
-                    <li class="flex items-start gap-4">
+                    <li class="flex items-start !justify-start gap-4">
                         <span class="grid size-9 shrink-0 place-items-center rounded-full border border-brand-gold text-brand-gold-dark"><x-icon :name="$icon" class="size-4"/></span>
                         <span><span class="block text-[0.8rem] font-medium uppercase tracking-[0.08em] text-ink">{{ $t }}</span><span class="block text-xs text-ink-soft">{{ $d }}</span></span>
                     </li>
@@ -24,7 +24,7 @@
             </ul>
             <button type="button" class="btn btn-primary mt-8" @click="$store.modal.show()">Get Quote Now <x-icon name="arrow-right" class="size-4"/></button>
         </div>
-        <div class="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden bg-brand-navy">
+        <div class="relative mx-auto aspect-[16/10] w-full lg:aspect-[3/4] max-w-sm overflow-hidden bg-brand-navy">
             @if($photo)<x-picture :path="$photo->path" alt="" sizes="(min-width: 1024px) 24rem, 80vw" class="absolute inset-0 h-full w-full object-cover"/>@endif
             <div class="absolute right-5 top-5 text-right text-white [text-shadow:0_1px_6px_rgb(0_0_0/.5)]">
                 <p class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] lg:text-sm">Insider guide</p>

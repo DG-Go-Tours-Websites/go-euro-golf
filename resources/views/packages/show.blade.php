@@ -66,13 +66,13 @@
             @endif
             <ul class="mt-[25px] space-y-[25px] font-sans text-base font-normal leading-[25px] text-[#1f2535] lg:mt-[18px] lg:space-y-[21px]">
                 @if($p->duration)
-                    <li class="flex flex-col items-center gap-[10px] lg:flex-row lg:gap-3">
+                    <li class="flex items-center justify-center gap-[10px] lg:justify-start lg:gap-3">
                         <svg viewBox="0 0 30 29" fill="none" class="h-[22px] w-[23px] shrink-0" aria-hidden="true"><path d="M1.67 14c0-5.03 0-7.54 1.56-9.1C4.79 3.33 7.3 3.33 12.33 3.33h5.34c5.02 0 7.54 0 9.1 1.57 1.56 1.56 1.56 4.07 1.56 9.1v2.67c0 5.03 0 7.54-1.56 9.1-1.56 1.57-4.08 1.57-9.1 1.57h-5.34c-5.03 0-7.54 0-9.1-1.57-1.56-1.56-1.56-4.07-1.56-9.1V14Z" stroke="#C2A061" stroke-width="2"/><path opacity=".5" d="M8.33 3.33v-2M21.67 3.33v-2M2.33 10h25.34" stroke="#C2A061" stroke-width="2" stroke-linecap="round"/><g fill="#C2A061"><circle cx="21.67" cy="20.67" r="1.33"/><circle cx="21.67" cy="15.33" r="1.33"/><circle cx="15" cy="20.67" r="1.33"/><circle cx="15" cy="15.33" r="1.33"/><circle cx="8.33" cy="20.67" r="1.33"/><circle cx="8.33" cy="15.33" r="1.33"/></g></svg>
                         <span>Tour Duration: {{ $p->duration }}</span>
                     </li>
                 @endif
                 @if($p->destination)
-                    <li class="flex flex-col items-center gap-[10px] lg:flex-row lg:gap-3">
+                    <li class="flex items-center justify-center gap-[10px] lg:justify-start lg:gap-3">
                         <x-source-icon name="golf-hole" class="size-[22px] shrink-0 text-brand-gold"/>
                         <a href="{{ route('destinations.show', $p->destination->slug) }}" class="hover:underline">{{ $p->destination->name }}</a>
                     </li>

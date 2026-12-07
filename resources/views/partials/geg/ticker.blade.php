@@ -24,8 +24,11 @@
     </div>
 </div>
 @elseif($style === 'perks')
-{{-- 4 copies so a short set still fills a wide screen; the track slides by half (2 sets): the source moves 49-53px/s = one set every 16.7s --}}
-<div class="geg-marquee mx-[10px] mb-[10px] py-3 [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]" aria-label="{{ $label ?? 'Why book with us' }}">
+{{-- 4 copies so a short set still fills a wide screen; the track slides by half (2 sets): the source moves 49-53px/s = one set every 16.7s.
+     'band' => true (package pages, measured 2026-12-07): a 61px frosted band (white 8%) across the hero, 15px in from the
+     sides on phones, the strip itself in the 1390px column with faded edges, 10px above the hero's bottom edge. --}}
+@if($band ?? false)<div class="mx-[15px] mb-[10px] flex h-[61px] items-center bg-white/[0.08] lg:mx-0"><div class="container-x w-full">@endif
+<div class="geg-marquee {{ ($band ?? false) ? '' : 'mx-[10px] mb-[10px] py-3' }} [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]" aria-label="{{ $label ?? 'Why book with us' }}">
     <div class="geg-marquee-track" style="--marquee-duration: 33.4s">
         @foreach([false, true, true, true] as $copy)
             <ul class="flex shrink-0 items-center" @if($copy) aria-hidden="true" @endif>
@@ -36,6 +39,7 @@
         @endforeach
     </div>
 </div>
+@if($band ?? false)</div></div>@endif
 @else
 @php
     // JetBrains Mono is monospaced (10.8px a character at 18px): one set = names + 100px gaps; the source scrolls at 98.75px/s

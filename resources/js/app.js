@@ -330,10 +330,14 @@ document.addEventListener('DOMContentLoaded', initCarousels);
 function initDragScroll() {
     document.querySelectorAll('[data-drag-scroll]').forEach((el) => {
         let down = false, moved = false, startX = 0, startLeft = 0;
-        el.classList.add('cursor-grab');
+        // only rows that actually scroll at this width (e.g. a phone-only strip) get the grab cursor and the drag
+        const scrolls = () => el.scrollWidth > el.clientWidth + 2;
+        const grab = () => el.classList.toggle('cursor-grab', scrolls());
+        grab();
+        addEventListener('resize', grab);
         el.addEventListener('dragstart', (e) => e.preventDefault());
         el.addEventListener('pointerdown', (e) => {
-            if (e.pointerType !== 'mouse' || e.button !== 0) return;
+            if (e.pointerType !== 'mouse' || e.button !== 0 || !scrolls()) return;
             down = true; moved = false; startX = e.clientX; startLeft = el.scrollLeft;
         });
         window.addEventListener('pointermove', (e) => {
@@ -352,7 +356,7 @@ function initDragScroll() {
             down = false;
             if (moved) {
                 el.classList.remove('cursor-grabbing', 'select-none');
-                el.classList.add('cursor-grab');
+                grab();
                 el.style.scrollSnapType = '';
                 el.classList.add('snap-mandatory');
             }

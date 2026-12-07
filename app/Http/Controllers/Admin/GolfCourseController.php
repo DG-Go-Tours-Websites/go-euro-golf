@@ -78,24 +78,60 @@ class GolfCourseController extends AdminController
             'par' => ['nullable', 'string', 'max:255'],
             'length' => ['nullable', 'string', 'max:255'],
             'summary' => ['nullable', 'string', 'max:500'],
+            'hero_video' => ['nullable', 'string', 'max:500', function ($attr, $value, $fail) {
+                if (! \App\Support\VideoEmbed::background($value)) {
+                    $fail('Use a YouTube or Vimeo link, or an https link to an .mp4 or .webm file.');
+                }
+            }],
             'packages' => ['nullable', 'array'],
             'packages.*' => ['integer', 'exists:packages,id'],
             'sort' => ['nullable', 'integer', 'min:0'],
             'seo_title' => ['nullable', 'string', 'max:70'],
             'meta_description' => ['nullable', 'string', 'max:320'],
-        ] + $rich + $this->imageRules());
+        ] + $rich + $this->imageRules() + $this->tabPhotoRules());
 
         $course->fill([
             'name' => $data['name'],
             'slug' => $this->slug(GolfCourse::class, $data['slug'] ?? null, $data['name'], $course->id),
             'destination_id' => $data['destination_id'] ?? null, 'region' => $data['region'] ?? null,
             'founded' => $data['founded'] ?? null, 'holes' => $data['holes'] ?? null, 'par' => $data['par'] ?? null, 'length' => $data['length'] ?? null,
-            'summary' => $data['summary'] ?? null,
+            'summary' => $data['summary'] ?? null, 'hero_video' => $data['hero_video'] ?? null,
             'sort' => $data['sort'] ?? 0, 'is_active' => $request->boolean('is_active'),
             'image' => $this->handleImage($request, 'image', $course->image),
+            'tab_images' => $this->tabPhotos($request, $course),
             'seo_title' => $data['seo_title'] ?? null, 'meta_description' => $data['meta_description'] ?? null,
         ] + collect(GolfCourse::TABS)->map(fn ($t, $col) => $this->clean($data[$col] ?? null))->all())->save();
 
         $course->packages()->sync($data['packages'] ?? []);
+    }
+
+    /** Upload fields of the tab photos: tab_{column}_{n} (GolfCourse::TAB_PHOTOS). */
+    private function tabPhotoRules(): array
+    {
+        $rules = [];
+        foreach (GolfCourse::TAB_PHOTOS as $col => $count) {
+            foreach (range(0, $count - 1) as $i) {
+                $rules += $this->imageRules("tab_{$col}_{$i}");
+            }
+        }
+
+        return $rules;
+    }
+
+    /** The tab photos after uploads / removals; null when no tab has its own (the page then uses the gallery). */
+    private function tabPhotos(Request $request, GolfCourse $course): ?array
+    {
+        $set = [];
+        foreach (GolfCourse::TAB_PHOTOS as $col => $count) {
+            $paths = [];
+            foreach (range(0, $count - 1) as $i) {
+                $paths[] = $this->handleImage($request, "tab_{$col}_{$i}", $course->tab_images[$col][$i] ?? null);
+            }
+            if ($paths = array_values(array_filter($paths))) {
+                $set[$col] = $paths;
+            }
+        }
+
+        return $set ?: null;
     }
 }

@@ -56,8 +56,8 @@ class GoEuroGolfContentTest extends TestCase
         $this->get($p->url())->assertOk()
             ->assertSee('Mystic South West Ireland Golf Voyage')->assertSee('(8-Day Tour)')->assertSee('Lahinch')->assertSee('Golf Courses:')
             ->assertSee('Itinerary')->assertSee('What’s Included')->assertSee('Accommodation')->assertSee('Transport')
-            ->assertSee('Day 1')->assertSee('Shannon Airport')->assertSee('€3,699')
-            ->assertSee('id="package-quote"', false)->assertSee('"@type":"TouristTrip"', false)->assertSee('"priceCurrency":"EUR"', false);
+            ->assertSee('Day 1')->assertSee('Shannon Airport')
+            ->assertSee('Get Quote Now')->assertSee("form:'package_quote'", false)->assertSee('"@type":"TouristTrip"', false)->assertSee('"priceCurrency":"EUR"', false);
     }
 
     public function test_golf_course_pages_hubs_and_the_overview(): void
@@ -119,6 +119,62 @@ class GoEuroGolfContentTest extends TestCase
 
         // the package form ticks courses too
         $this->get("/admin/packages/{$p->id}/edit")->assertOk()->assertSee('Golf course pages this package plays')->assertSee('Test Links');
+    }
+
+    public function test_course_tabs_have_their_own_photos_and_layouts_as_on_the_source(): void
+    {
+        $course = GolfCourse::whereNotNull('dining')->whereHas('destination', fn ($q) => $q->where('is_active', true))->firstOrFail();
+        $course->update(['tab_images' => ['dining' => ['media/dining-a', 'media/dining-b'], 'events' => ['media/events-a']]]);
+
+        $this->assertSame(['media/dining-a', 'media/dining-b'], $course->tabPhotos('dining'));
+        $this->assertSame(['media/events-a'], $course->tabPhotos('events'));
+        // a tab without its own photo falls back to the cover
+        $course->update(['image' => 'media/cover-a']);
+        $this->assertSame(['media/cover-a'], $course->tabPhotos('highlights'));
+
+        $html = $this->get($course->url())->assertOk()->assertSee('Enquire about this Golf Course')->getContent();
+        $this->assertStringContainsString('geg-tab-titled', $html);
+        $this->assertSame(1, substr_count($html, 'lg:grid-cols-[664px_minmax(0,1fr)]'));
+
+        // the source's data file lists two Dining photos for every course
+        $tabImages = json_decode(file_get_contents(database_path('seeders/data/source/course-tab-images.json')), true);
+        $this->assertCount(2, $tabImages['lahinch-golf-club']['dining']);
+
+        // Admin > Golf courses has a photo field per tab (two for Dining)
+        $this->actingAs($this->admin(), 'admin')->get("/admin/golf-courses/{$course->id}/edit")->assertOk()
+            ->assertSee('name="tab_dining_0_file"', false)->assertSee('name="tab_dining_1_file"', false)->assertSee('name="tab_events_0_file"', false);
+        $this->put("/admin/golf-courses/{$course->id}", ['name' => $course->name, 'destination_id' => $course->destination_id, 'is_active' => '1', 'tab_events_0_remove' => '1'])
+            ->assertSessionHasNoErrors();
+        $this->assertSame(['dining' => ['media/dining-a', 'media/dining-b']], $course->fresh()->tab_images);
+    }
+
+    public function test_a_course_hero_plays_its_own_video_as_on_the_source(): void
+    {
+        // links as goeurogolf.com stores them
+        $this->assertSame('youtube', \App\Support\VideoEmbed::background('https://youtu.be/mdpMShJlL4U?si=abc')['type']);
+        $this->assertStringContainsString('youtube-nocookie.com/embed/mdpMShJlL4U?', \App\Support\VideoEmbed::background('https://www.youtube.com/watch?v=mdpMShJlL4U')['src']);
+        $this->assertSame('vimeo', \App\Support\VideoEmbed::background('https://vimeo.com/474671943')['type']);
+        $this->assertSame('file', \App\Support\VideoEmbed::background('https://example.com/promo.mp4')['type']);
+        $this->assertNull(\App\Support\VideoEmbed::background('http://example.com/promo.mp4'));
+        $this->assertNull(\App\Support\VideoEmbed::background('https://example.com/page'));
+
+        // the import fills the seeded courses from course-videos.json
+        $videos = json_decode(file_get_contents(database_path('seeders/data/source/course-videos.json')), true);
+        $course = GolfCourse::whereIn('slug', array_keys($videos))->firstOrFail();
+        $this->assertSame($videos[$course->slug], $course->hero_video);
+        $this->get($course->url())->assertOk()->assertSee('Pause background video')->assertSee('x-ref="player"', false);
+
+        // no video: the photo only
+        $course->update(['hero_video' => null]);
+        $this->get($course->url())->assertOk()->assertDontSee('x-ref="player"', false);
+
+        // Admin > Golf courses edits it and refuses other links
+        $this->actingAs($this->admin(), 'admin');
+        $form = ['name' => $course->name, 'destination_id' => $course->destination_id, 'is_active' => '1'];
+        $this->put("/admin/golf-courses/{$course->id}", $form + ['hero_video' => 'https://example.com/page'])->assertSessionHasErrors('hero_video');
+        $this->put("/admin/golf-courses/{$course->id}", $form + ['hero_video' => 'https://vimeo.com/474671943'])->assertSessionHasNoErrors();
+        $this->assertSame('https://vimeo.com/474671943', $course->fresh()->hero_video);
+        $this->get($course->url())->assertSee('player.vimeo.com', false);
     }
 
     public function test_admin_edits_the_country_page_copy_and_features_packages_on_other_countries(): void

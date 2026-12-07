@@ -25,7 +25,7 @@ class CatalogSeeder extends Seeder
         }
 
         Artisan::call('source:import', array_filter([
-            '--only' => 'destinations,packages,courses', '--no-images' => true,
+            '--only' => 'destinations,packages,courses,course-videos', '--no-images' => true,
             '--limit' => app()->environment('testing') ? 2 : null,
         ]));
     }

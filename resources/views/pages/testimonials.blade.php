@@ -10,7 +10,7 @@
 
 @section('main')
     @if(($site['google_rating_enabled'] ?? '0') === '1' && ($site['google_rating'] ?? ''))
-        <p class="text-center text-sm text-ink-soft"><x-stars :rating="(float) $site['google_rating']" class="text-brand-gold-dark"/> Excellent &bull; {{ $count ? $count.'+ ' : '' }}Reviews on Google</p>
+        <p class="text-center text-sm text-ink-soft"><x-stars :rating="(float) $site['google_rating']" badge class="text-brand-gold-dark"/> Excellent &bull; {{ $count ? $count.'+ ' : '' }}Reviews on Google</p>
     @endif
     <h2 class="geg-h2 mt-3 text-center">What Our Golfers Are <em class="geg-accent">Saying</em></h2>
     @if($testimonials->isEmpty())

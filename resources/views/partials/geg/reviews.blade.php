@@ -16,7 +16,7 @@
         @if(($site['google_rating_enabled'] ?? '0') === '1' && ($site['google_rating'] ?? ''))
             @php $url = $site['google_reviews_url'] ?? ''; @endphp
             <p class="text-xs text-white/90">@if($url)<a href="{{ $url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 hover:underline">@else<span class="inline-flex items-center gap-2">@endif
-                <x-stars :rating="(float) $site['google_rating']" class="text-brand-gold"/> Excellent &bull; {{ $count ? $count.'+ ' : '' }}Reviews on Google
+                <x-stars :rating="(float) $site['google_rating']" badge class="text-brand-gold"/> Excellent &bull; {{ $count ? $count.'+ ' : '' }}Reviews on Google
             @if($url)</a>@else</span>@endif</p>
         @else
             <h2 class="text-xs uppercase tracking-[0.2em] text-brand-gold">What our golfers say</h2>

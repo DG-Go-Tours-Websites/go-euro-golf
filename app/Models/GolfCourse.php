@@ -16,7 +16,7 @@ class GolfCourse extends Model
 
     protected $guarded = [];
 
-    protected $casts = ['gallery' => 'array', 'is_active' => 'boolean'];
+    protected $casts = ['gallery' => 'array', 'tab_images' => 'array', 'is_active' => 'boolean'];
 
     /** The tabs of the course page, in the order goeurogolf.com shows them: column => tab title. */
     public const TABS = [
@@ -26,6 +26,9 @@ class GolfCourse extends Model
         'events' => 'Events Hosted',
         'famous_visitors' => 'Famous Visitors',
     ];
+
+    /** How many photos each tab shows, as on goeurogolf.com (Dining and Hospitality: two side by side). */
+    public const TAB_PHOTOS = ['highlights' => 1, 'facilities' => 1, 'dining' => 2, 'events' => 1, 'famous_visitors' => 1];
 
     /** The four fact boxes: column => label as on goeurogolf.com. */
     public const FACTS = ['founded' => 'Year Founded', 'holes' => 'No. of Holes', 'par' => 'No. of Par', 'length' => 'Total Length'];
@@ -61,5 +64,25 @@ class GolfCourse extends Model
     public function facts(): array
     {
         return collect(self::FACTS)->mapWithKeys(fn ($label, $col) => [$label => (string) $this->{$col}])->filter()->all();
+    }
+
+    /**
+     * The photos of one tab (media paths): the tab's own (tab_images, as on the source), else photos from the cover and
+     * gallery, shifted per tab so neighbouring tabs differ.
+     */
+    public function tabPhotos(string $col): array
+    {
+        $count = self::TAB_PHOTOS[$col] ?? 1;
+        $own = array_values(array_filter((array) ($this->tab_images[$col] ?? [])));
+        if ($own) {
+            return array_slice($own, 0, $count);
+        }
+        $pool = array_values(array_unique(array_filter(array_merge([$this->image], $this->gallery ?? []))));
+        if (! $pool) {
+            return [];
+        }
+        $start = array_search($col, array_keys(self::TABS), true) ?: 0;
+
+        return array_values(array_unique(array_map(fn ($i) => $pool[($start + $i) % count($pool)], range(0, $count - 1))));
     }
 }

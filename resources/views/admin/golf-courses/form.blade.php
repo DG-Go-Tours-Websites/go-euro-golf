@@ -21,15 +21,21 @@
         <x-admin.field name="par" label="No. of Par" :value="$item->par" maxlength="255"/>
         <x-admin.field name="length" label="Total Length" :value="$item->length" maxlength="255"/>
         <x-admin.field name="summary" label="Short summary (course cards and search results, max 500)" type="textarea" :rows="2" :value="$item->summary" maxlength="500" class="sm:col-span-2"/>
+        <x-admin.field name="hero_video" label="Hero video (optional)" :value="$item->hero_video" maxlength="500" class="sm:col-span-2" help="A YouTube or Vimeo link, or an https link to an .mp4 / .webm file. Plays muted and looped behind the page top on tablets and computers; the photo shows on phones and until the video starts."/>
         <x-admin.image :current="$item->image" label="Cover photo" class="sm:col-span-2"/>
         <div class="sm:col-span-2 flex flex-wrap gap-6"><x-admin.field name="sort" label="Order" type="number" :value="$item->sort"/><x-admin.field name="is_active" label="Show on the site" type="checkbox" :value="$item->is_active"/></div>
     </section>
 
     <section class="bg-white rounded-xl shadow p-5 space-y-4">
         <h2 class="text-xl">Tabs on the course page</h2>
-        <p class="text-sm text-ink-soft">An empty tab is not shown.</p>
+        <p class="text-sm text-ink-soft">An empty tab is not shown. Each tab has its own photo (Dining and Hospitality: two, side by side), as on goeurogolf.com; a tab without one uses the cover photo.</p>
         @foreach(\App\Models\GolfCourse::TABS as $col => $title)
             <x-admin.rich :name="$col" :label="$title" :value="$item->{$col}"/>
+            <div class="grid gap-4 sm:grid-cols-2">
+                @foreach(range(0, \App\Models\GolfCourse::TAB_PHOTOS[$col] - 1) as $tabPhotoIndex)
+                    <x-admin.image :name="'tab_'.$col.'_'.$tabPhotoIndex" :current="$item->tab_images[$col][$tabPhotoIndex] ?? null" :label="$title.' photo'.(\App\Models\GolfCourse::TAB_PHOTOS[$col] > 1 ? ' '.($tabPhotoIndex + 1) : '')"/>
+                @endforeach
+            </div>
         @endforeach
     </section>
 

@@ -33,7 +33,7 @@ use Illuminate\Support\Str;
 class SourceImport extends Command
 {
     protected $signature = 'source:import
-        {--only= : Comma list of parts: destinations,packages,courses,course-cards,pages,hubs,posts}
+        {--only= : Comma list of parts: destinations,packages,courses,course-cards,course-videos,course-tab-photos,pages,landings,hubs,posts}
         {--refresh : Overwrite rows that already exist}
         {--no-images : Do not download photos (rows are imported without them)}
         {--limit= : At most this many packages and courses per country (used by the test seed)}';
@@ -95,6 +95,8 @@ class SourceImport extends Command
             $run('packages') && $this->packages();
             $run('courses') && $this->courses();
             $run('course-cards') && $this->courseCards();
+            $run('course-videos') && $this->courseVideos();
+            $run('course-tab-photos') && $this->courseTabPhotos();
             $run('pages') && $this->pages();
             $run('landings') && $this->landings();
             $run('hubs') && $this->hubs();
@@ -399,6 +401,59 @@ class SourceImport extends Command
             }
         }
         $this->line("  $n card photos set");
+    }
+
+    /**
+     * Hero films (course-videos.json: slug => the YouTube / Vimeo / video-file link goeurogolf.com plays behind that course's
+     * hero). Fills golf_courses.hero_video where it is empty (--refresh replaces it); never touches anything else.
+     */
+    private function courseVideos(): void
+    {
+        $this->info('Golf course hero videos');
+        $n = 0;
+        foreach ($this->json('course-videos.json') as $slug => $url) {
+            $course = GolfCourse::where('slug', $slug)->first();
+            if (! $course || ($course->hero_video && ! $this->option('refresh')) || ! \App\Support\VideoEmbed::background($url)) {
+                continue;
+            }
+            $course->update(['hero_video' => $url]);
+            $n++;
+        }
+        $this->line("  $n hero videos set");
+    }
+
+    /**
+     * The photos of each course tab (course-tab-images.json: slug => {tab column => [upload URLs]}, read from the saved
+     * goeurogolf.com course pages: the Highlights / Facilities photos are CSS backgrounds there, Dining has two).
+     * Fills golf_courses.tab_images where it is empty (--refresh replaces it); needs the photos, so not with --no-images.
+     */
+    private function courseTabPhotos(): void
+    {
+        $this->info('Golf course tab photos');
+        if ($this->option('no-images')) {
+            $this->line('  skipped (--no-images)');
+
+            return;
+        }
+        $n = 0;
+        foreach ($this->json('course-tab-images.json') as $slug => $tabs) {
+            $course = GolfCourse::where('slug', $slug)->first();
+            if (! $course || ($course->tab_images && ! $this->option('refresh'))) {
+                continue;
+            }
+            $set = [];
+            foreach (GolfCourse::TAB_PHOTOS as $col => $count) {
+                $paths = array_values(array_filter(array_map(fn ($u) => $this->image($this->ref($u), $course->name), array_slice($tabs[$col] ?? [], 0, $count))));
+                if ($paths) {
+                    $set[$col] = $paths;
+                }
+            }
+            if ($set) {
+                $course->update(['tab_images' => $set]);
+                $n++;
+            }
+        }
+        $this->line("  $n courses given their tab photos");
     }
 
     // ---------------------------------------------------------------- pages

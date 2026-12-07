@@ -220,12 +220,44 @@
     .geg-prose a { color: var(--color-brand-blue); text-decoration: underline; text-underline-offset: 2px; }
     .geg-prose strong, .geg-prose b { font-weight: 600; }
     /* Golf course tabs: small uppercase sub-headings with a gold rule, as on goeurogolf.com */
-    .geg-tab :is(h2, h3, h4):not(.sr-only) { display: flex; align-items: center; gap: .75rem; font-family: var(--font-sans); font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink); margin-top: 1.5rem; }
-    .geg-tab :is(h2, h3, h4):not(.sr-only)::after { content: ''; width: 2.5rem; height: 1px; background: var(--color-brand-gold); }
-    .geg-tab > :first-child + :is(h2, h3, h4) { margin-top: 0; }
-    .geg-tab ul { list-style: none; padding-left: 0; }
-    .geg-tab li { padding-left: 1.1rem; position: relative; }
-    .geg-tab li::before { content: ''; position: absolute; left: 0; top: .65em; width: .4rem; height: .4rem; background: var(--color-brand-gold); }
+    /* Golf course tab text (measured on goeurogolf.com 2026-12-07): sub-headings DM Sans 900 uppercase with a 66px gold rule
+       (17px / 20.4px, 0.34px tracking; 9px / 1.62px on phones, centred), 11px above the text, 27px above a new heading;
+       text Jost 17px / 25.5px 400 #181E2E, centred on phones */
+    .geg-tab { color: #181e2e; font-size: 17px; line-height: 25.5px; font-weight: 400; text-align: center; }
+    .geg-tab :is(h2, h3, h4):not(.sr-only) { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 27px 0 11px; font-family: var(--font-eyebrow);
+        font-size: 9px; line-height: 10.8px; font-weight: 900; letter-spacing: 1.62px; text-transform: uppercase; color: #181e2e; }
+    .geg-tab :is(h2, h3, h4):not(.sr-only)::after { content: ''; width: 33px; height: 1px; flex-shrink: 0; background: linear-gradient(to right, var(--color-brand-gold), rgb(213 162 75 / .25)); }
+    .geg-tab > :is(h2, h3, h4):not(.sr-only):first-of-type, .geg-tab > .sr-only + :is(h2, h3, h4) { margin-top: 20px; }
+    .geg-tab p { margin: 0; }
+    .geg-tab p + p { margin-top: 16px; }
+    @media (min-width: 64rem) {
+        .geg-tab { text-align: left; }
+        .geg-tab :is(h2, h3, h4):not(.sr-only) { justify-content: flex-start; font-size: 17px; line-height: 20.4px; letter-spacing: .34px; }
+        .geg-tab :is(h2, h3, h4):not(.sr-only)::after { width: 66px; }
+    }
+    /* Tab lists (Facilities, Dining, Events, Visitors), as on the source: rows 16px / 36px padded, a line above and below,
+       a gold ✦ and a short gold bar before the text (Jost 16px / 22.4px, bold lead-in words 700); left-aligned, one item per row everywhere (owner's request 2026-12-07; the source uses two columns on phones) */
+    .geg-tab ul { list-style: none; margin: 0; padding: 0; text-align: left; }
+    .geg-tab ul + ul { margin-top: 20px; }
+    .geg-tab li { position: relative; padding: 9px 0 9px 30px; border-bottom: 1px solid rgb(31 37 53 / .14); font-size: 13px; line-height: 17.55px; font-weight: 400;
+        letter-spacing: .26px; color: #1f2535; }
+    .geg-tab li:first-child { border-top: 1px solid rgb(31 37 53 / .14); }
+    .geg-tab li::before { content: '✦'; position: absolute; left: 0; top: 10px; font-family: Georgia, serif; font-size: 10px; line-height: 12px; color: var(--color-brand-gold); }
+    .geg-tab li::after { content: ''; position: absolute; left: 15px; top: 12px; width: 1px; height: 10px; background: var(--color-brand-gold); }
+    @media (min-width: 64rem) {
+        .geg-tab li { padding: 16px 0 16px 36px; font-size: 16px; line-height: 22.4px; letter-spacing: .32px; }
+        .geg-tab li::before { top: 17px; font-size: 12px; }
+        .geg-tab li::after { left: 18px; top: 19px; height: 12px; }
+    }
+    .geg-tab li :is(b, strong) { font-weight: 700; }
+    /* Events / Famous Visitors: the heading over the list is Jost 24px bold, no rule, as on the source */
+    .geg-tab-titled :is(h2, h3, h4):not(.sr-only) { display: block; margin: 6px 0 6px; font-family: var(--font-sans); font-size: 20px; line-height: 1.2; font-weight: 700;
+        letter-spacing: 0; text-transform: none; text-align: left; }
+    .geg-tab-titled :is(h2, h3, h4):not(.sr-only)::after { display: none; }
+    .geg-tab-titled :is(h2, h3, h4) :is(b, strong) { font-weight: 700; }
+    @media (min-width: 64rem) { .geg-tab-titled :is(h2, h3, h4):not(.sr-only) { font-size: 24px; line-height: 28.8px; letter-spacing: 0; } }
+    /* "Enquire about this Golf Course" in the Dining / Events / Visitors tabs: Italiana 14px, 15px 20px padding, gold */
+    .btn-italiana.btn-italiana-sm { width: auto; max-width: none; padding: 15px 20px; font-size: 14px !important; line-height: 14px !important; letter-spacing: 2px; }
     .geg-prose figure img, .geg-prose > img { border-radius: .75rem; width: 100%; max-width: 40rem; height: auto; }
     .geg-prose blockquote { border-left: 3px solid var(--color-brand-gold); padding-left: 1rem; font-style: italic; }
 
@@ -316,6 +348,33 @@
     .geg-loop-arrow:hover { background: var(--color-brand-navy-dark); color: #fff; }
     .geg-loop-dot { width: 8px; height: 8px; border-radius: 9999px; background: rgb(24 30 46 / .25); transition: background-color .25s, width .25s; }
     .geg-loop-dot.is-active { width: 22px; background: var(--color-brand-orange); }
+    /* Package page "Planning Your Next Golf Escape?" (the source's Swiper, measured 2026-12-07): 3 / 2 / 1 package cards,
+       15px gaps, inside the 1390px column (overflow hidden), autoplay 5s, loop; pagination = 24x2 dashes 7px apart, the
+       active one 54px gold */
+    .geg-loop-pk { overflow: hidden; --gap: 15px; --off: 0px; }
+    @media (min-width: 48rem) { .geg-loop-pk { --pv: 2; --gap: 15px; --off: 0px; } }
+    @media (min-width: 64rem) { .geg-loop-pk { --pv: 3; } }
+    .geg-loop-pk .geg-loop-track { align-items: stretch; }
+    .geg-loop-pk .geg-loop-slide { height: auto; padding: 0; background: none; display: block; isolation: auto; overflow: visible; }
+    .geg-dash { width: 24px; height: 2px; background: rgb(31 37 53 / .2); transition: width .3s, background-color .3s; }
+    .geg-dash.is-active { width: 54px; background: #c19449; }
+    /* Package page summary "Golf Courses:" (measured on the source 2026-12-07): two columns 60px apart, each row a gold ✦,
+       a short gold bar, then the name (Jost 16px / 23.2px); lines above and below every row; phones 13px / 17.55px */
+    .geg-pk-courses > li { position: relative; padding: 12px 6px 12px 30px; font-size: 13px; line-height: 17.55px; letter-spacing: .13px; font-weight: 400;
+        color: #1f2535; border-top: 1px solid rgb(31 37 53 / .14); border-bottom: 1px solid rgb(31 37 53 / .1); }
+    .geg-pk-courses > li::before { content: '✦'; position: absolute; left: 0; top: 13px; font-family: Georgia, serif; font-size: 10px; line-height: 12px; color: var(--color-brand-gold); }
+    .geg-pk-courses > li::after { content: ''; position: absolute; left: 15px; top: 15px; width: 1px; height: 10px; background: var(--color-brand-gold); }
+    @media (min-width: 64rem) {
+        .geg-pk-courses > li { padding: 17px 10px 17px 38px; font-size: 16px; line-height: 23.2px; letter-spacing: .24px; }
+        .geg-pk-courses > li::before { top: 18px; font-size: 12px; }
+        .geg-pk-courses > li::after { left: 18px; top: 20px; height: 12px; }
+    }
+    /* Italiana call-to-action of the source's package page ("Get Quote Now", 350x48 on desktop) */
+    .btn-italiana { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 350px; padding: 15px 25px;
+        background: var(--color-brand-gold); color: #fff; font-family: var(--font-display); font-size: 14px; font-weight: 600; line-height: 14px;
+        letter-spacing: 1px; text-transform: uppercase; transition: background-color .25s; }
+    .btn-italiana:hover { background: var(--color-brand-navy-dark); }
+    @media (min-width: 64rem) { .btn-italiana { font-size: 18px; line-height: 18px; } }
     @media (prefers-reduced-motion: reduce) { .geg-loop-track.is-animated { transition: none; } }
     /* Package card: faint concentric circles in the bottom right corner (the source's own gradient) */
     .geg-pcard::after { content: ''; position: absolute; z-index: -1; right: -80px; bottom: -100px; width: 380px; height: 380px; opacity: .32; pointer-events: none;
@@ -500,7 +559,6 @@
 .geg-prose p, .geg-prose li { font-size: 18px; line-height: 1.6; font-weight: 300; color: var(--color-brand-navy-dark); }
 .geg-prose h2 { font-weight: 600; color: var(--color-brand-navy-dark); }
 @media (min-width: 64rem) { .geg-prose h2 { font-size: 45px; line-height: 1.2; } }
-.geg-prose.geg-tab p, .geg-prose.geg-tab li { font-size: 17px; font-weight: 400; }
 .geg-desc.geg-desc-ink { color: var(--color-ink); }
 
 /* Home "Explore Our Signature Golf Trips" background, copied from goeurogolf.com (.packages-template-cont, 2026-12-04):

@@ -6,8 +6,11 @@
      Below 768px (measured at 390px, card 360px wide): side by side, the photo a 144px column (country centred at the
      top, empty frosted strip at the bottom), then tier, title DM Sans 18/700, star + reviews, old price + price 20px,
      full-width GET A QUOTE and More Info on the right; no course list or duration.
+     related = true (package page "Planning Your Next Golf Escape?" carousel, as on the source): no More Info under the
+     course list, no struck-through old price, the price 30px under the list instead of pushed to the bottom.
+     listLink = false (golf course pages, as on the source): no More Info under the course list.
      Colours: the source's gold / tan text fails WCAG AA on cream, so text uses the darker gold tokens. --}}
-@props(['package', 'headingTag' => 'h3'])
+@props(['package', 'headingTag' => 'h3', 'related' => false, 'listLink' => true])
 @php
     $p = $package;
     $cover = $p->coverPath();
@@ -30,7 +33,7 @@
     </a>
     <div class="relative flex min-w-0 flex-1 flex-col p-5 md:pt-0">
         <div class="min-h-[45px] md:min-h-0">
-            @if($p->tourType)<p class="flex items-center gap-[9px] font-eyebrow text-[8px] font-bold uppercase leading-[1.8] tracking-[1.62px] text-brand-blue md:gap-4 md:pb-2.5 md:pt-[15px] md:text-xs md:leading-[1.2] md:tracking-[1.2px]">{{ $p->tourType->name }}<span class="h-px w-[35px] shrink-0 bg-gradient-to-r from-[#d4af37] via-[#ffb133] to-transparent md:w-16" aria-hidden="true"></span></p>@else<span class="hidden pt-[15px] md:block"></span>@endif
+            @if($p->tourType)<p class="flex items-center gap-[9px] font-eyebrow text-[8px] font-bold uppercase leading-[1.8] tracking-[1.62px] text-brand-blue md:gap-4 md:pb-2.5 md:pt-[15px] md:text-xs md:leading-[1.2] md:tracking-[1.2px]">{{ $p->tourType->name }}<span class="h-px w-[35px] shrink-0 bg-gradient-to-r from-[#d4af37] via-[#ffb133] to-transparent md:w-16" aria-hidden="true"></span></p>@else<span class="hidden md:block {{ $related ? 'pt-[38px]' : 'pt-[15px]' }}"></span>@endif
         </div>
         <{{ $headingTag }} class="mt-2.5 font-eyebrow text-lg font-bold capitalize leading-[1.2] tracking-normal text-brand-navy-dark md:mt-0 md:pb-5 md:pt-2.5 md:text-xl md:leading-6"><a href="{{ $p->url() }}" class="hover:text-brand-blue">{{ $p->title }}</a></{{ $headingTag }}>
         @if($p->review_count)<p class="mt-[5px] flex items-center gap-[5px] font-sans text-[10px] uppercase leading-[15px] text-brand-navy-dark md:hidden"><x-icon name="star" class="mx-0.5 size-3.5 text-brand-orange"/>{{ number_format($p->review_count) }} customer reviews</p>@endif
@@ -40,9 +43,9 @@
                 @foreach($courses as $c)<li class="py-[5px] pl-7 pr-[5px] text-sm font-normal leading-[1.6] text-ink">{{ $c }}</li>@endforeach
             </ul>
         @endif
-        <a href="{{ $p->url() }}" class="mt-1.5 hidden items-center gap-1.5 self-start py-[5px] font-eyebrow text-[13px] font-medium leading-none text-brand-blue hover:underline md:inline-flex">More Info <x-icon name="arrow-right" class="size-3.5"/><span class="sr-only"> about {{ $p->title }}</span></a>
-        <div class="mt-5 flex items-end gap-[15px] md:mt-auto md:gap-[30px] md:pt-[30px]">
-            @if($p->hasSale())
+        @unless($related || ! $listLink)<a href="{{ $p->url() }}" class="mt-1.5 hidden items-center gap-1.5 self-start py-[5px] font-eyebrow text-[13px] font-medium leading-none text-brand-blue hover:underline md:inline-flex">More Info <x-icon name="arrow-right" class="size-3.5"/><span class="sr-only"> about {{ $p->title }}</span></a>@endunless
+        <div class="mt-5 flex items-end gap-[15px] {{ $related ? 'md:pt-[50px]' : 'md:mt-auto md:pt-[30px]' }} md:gap-[30px]">
+            @if($p->hasSale() && ! $related)
                 <p class="font-eyebrow text-xs font-medium leading-[1.2] text-ink-soft line-through md:text-lg md:leading-[1.1]"><span class="sr-only">Was </span><span class="mb-1.5 block leading-none md:mb-0 md:inline md:leading-[1.1]">From</span><span class="hidden md:inline"><br></span>{{ $p->currencySign() }}{{ number_format((float) $p->price_was) }}</p>
             @endif
             <p class="font-eyebrow text-xl font-medium leading-[1.1] text-[#8c6f3e] md:text-[26px]">{{ $p->priceLabel() }}</p>

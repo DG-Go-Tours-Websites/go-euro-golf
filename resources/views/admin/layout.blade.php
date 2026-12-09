@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Admin') | {{ $site['brand_name'] }} admin</title>
     @vite(['resources/css/app.css', 'resources/js/admin.js'])
 </head>
@@ -13,7 +14,7 @@
         ['admin.dashboard', 'Dashboard', 'dashboard'], ['admin.enquiries.index', 'Enquiries', 'inbox'], ['admin.packages.index', 'Packages', 'cube'],
         ['admin.tour-types.index', 'Tour types', 'tag'], ['admin.destinations.index', 'Destinations', 'pin'], ['admin.golf-courses.index', 'Golf courses', 'flag'], ['admin.travel-styles.index', 'Travel styles', 'star'], ['admin.quiz.index', 'Hero quiz', 'adjust'],
         ['admin.pages.index', 'Pages', 'document'], ['admin.testimonials.index', 'Testimonials', 'star'], ['admin.faqs.index', 'FAQs', 'question'], ['admin.team.index', 'Team', 'users'],
-        ['admin.posts.index', 'Travel guides', 'book'], ['admin.media.index', 'Media', 'photo'], ['admin.settings.edit', 'Site settings', 'cog'], ['admin.snippets.index', 'Header & Footer', 'document'], ['admin.maintenance.edit', 'Maintenance mode', 'clock'],['admin.ghl.edit', 'GoHighLevel', 'bolt'], ['admin.sheets.edit', 'Google Sheets', 'table'], ['admin.recaptcha.edit', 'reCAPTCHA', 'shield'], ['admin.users.index', 'Admin users', 'users'], ['admin.history.index', 'History', 'clock'],
+        ['admin.posts.index', 'Travel guides', 'book'], ['admin.media.index', 'Media', 'photo'], ['admin.settings.edit', 'Site settings', 'cog'], ['admin.snippets.index', 'Header & Footer', 'document'], ['admin.maintenance.edit', 'Maintenance mode', 'clock'],['admin.ghl.edit', 'GoHighLevel', 'bolt'], ['admin.sheets.edit', 'Google Sheets', 'table'], ['admin.recaptcha.edit', 'reCAPTCHA', 'shield'], ['admin.security.edit', 'Security', 'shield'], ['admin.account.edit', 'My security', 'users'],['admin.users.index', 'Admin users', 'users'], ['admin.history.index', 'History', 'clock'],
     ];
     $adminUser = auth('admin')->user();
     $links = array_values(array_filter($links, fn ($l) => $adminUser->canAccessRoute($l[0]) && ! ($adminUser->isEditor() && $l[0] === 'admin.dashboard')));
@@ -54,5 +55,6 @@
         @yield('content')
     </main>
 </div>
+@stack('scripts')
 </body>
 </html>

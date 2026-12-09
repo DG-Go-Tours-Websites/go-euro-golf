@@ -61,8 +61,9 @@ return [
 
     'providers' => [
         'admin_users' => [
-            'driver' => 'eloquent',
+            'driver' => 'eloquent-webauthn', // passkeys (Laragear WebAuthn); the password check still works
             'model' => App\Models\AdminUser::class,
+            'password_fallback' => true,
         ],
 
         // 'users' => [

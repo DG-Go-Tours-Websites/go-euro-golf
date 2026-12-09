@@ -27,6 +27,9 @@ class AppServiceProvider extends ServiceProvider
         // Admin login: 5 attempts per minute per email+IP.
         RateLimiter::for('admin-login', fn (Request $request) => Limit::perMinute(5)->by(strtolower((string) $request->input('email')).'|'.$request->ip()));
 
+        RateLimiter::for('admin-2fa', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
+        RateLimiter::for('admin-passkey', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
+
         // $site = all site settings (brand, contact details, tracking IDs...) in every view.
         View::composer('*', function ($view) {
             $view->with('site', Setting::all_());

@@ -16,7 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->web(append: [SecurityHeaders::class, MaintenanceMode::class, CaptureTracking::class]);
-        $middleware->redirectGuestsTo(fn () => route('admin.login'));
+        // With a custom login address nothing may point to it: signed-out visitors get a plain 404 on /admin pages.
+        $middleware->redirectGuestsTo(fn () => \App\Support\AdminLogin::custom() ? abort(404) : route('admin.login'));
         $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
         $middleware->alias(['admin.role' => EnsureAdminRole::class]);
         $middleware->trustProxies(at: '*');

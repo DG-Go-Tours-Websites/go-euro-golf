@@ -34,7 +34,7 @@ class AdminRolesTest extends TestCase
             $this->actingAs($editor, 'admin')->get($url)->assertForbidden();
         }
         $this->actingAs($editor, 'admin')->get('/admin/enquiries/export')->assertForbidden();
-        $this->actingAs($editor, 'admin')->post('/admin/users', ['name' => 'X', 'email' => 'x@example.com', 'password' => 'correct-horse-battery', 'password_confirmation' => 'correct-horse-battery', 'role' => 'admin'])->assertForbidden();
+        $this->actingAs($editor, 'admin')->post('/admin/users', ['name' => 'X', 'email' => 'x@example.com', 'password' => 'Correct-Horse-9-Battery', 'password_confirmation' => 'Correct-Horse-9-Battery', 'role' => 'admin'])->assertForbidden();
         $this->assertSame(1, AdminUser::count());
     }
 
@@ -62,7 +62,7 @@ class AdminRolesTest extends TestCase
 
         $this->actingAs($admin, 'admin')->post('/admin/users', [
             'name' => 'New Editor', 'email' => 'new-editor@example.com', 'role' => 'editor',
-            'password' => 'correct-horse-battery', 'password_confirmation' => 'correct-horse-battery',
+            'password' => 'Correct-Horse-9-Battery', 'password_confirmation' => 'Correct-Horse-9-Battery',
         ])->assertRedirect('/admin/users');
         $this->assertTrue(AdminUser::where('email', 'new-editor@example.com')->first()->isEditor());
     }

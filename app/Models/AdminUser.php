@@ -3,10 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laragear\WebAuthn\Contracts\WebAuthnAuthenticatable;
+use Laragear\WebAuthn\WebAuthnAuthentication;
 
-class AdminUser extends Authenticatable
+class AdminUser extends Authenticatable implements WebAuthnAuthenticatable
 {
     use \App\Concerns\LogsActivity;
+    use WebAuthnAuthentication;
 
     public const ROLE_ADMIN = 'admin';
 
@@ -19,15 +22,29 @@ class AdminUser extends Authenticatable
      * Packages, Pages and Posts (travel guides), Media, and the Categories and Tags
      * (tour types and destinations). Everything else is administrators only.
      */
-    public const EDITOR_AREAS = ['packages', 'posts', 'pages', 'media', 'tour-types', 'destinations', 'travel-styles', 'golf-courses'];
+    public const EDITOR_AREAS = ['packages', 'posts', 'pages', 'media', 'tour-types', 'destinations', 'travel-styles', 'golf-courses', 'account'];
 
     protected $guarded = [];
 
-    protected $hidden = ['password', 'remember_token'];
+    protected $hidden = ['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'];
 
     protected function casts(): array
     {
-        return ['password' => 'hashed', 'last_login_at' => 'datetime'];
+        return [
+            'password' => 'hashed', 'last_login_at' => 'datetime', 'password_changed_at' => 'datetime', 'two_factor_confirmed_at' => 'datetime',
+            'two_factor_secret' => 'encrypted', 'two_factor_recovery_codes' => 'encrypted:array',
+        ];
+    }
+
+    public function hasTwoFactor(): bool
+    {
+        return $this->two_factor_confirmed_at !== null && filled($this->two_factor_secret);
+    }
+
+    /** Signed in with a second factor available (authenticator app or at least one passkey). */
+    public function hasStrongSignIn(): bool
+    {
+        return $this->hasTwoFactor() || $this->webAuthnCredentials()->whereEnabled()->exists();
     }
 
     public function isEditor(): bool

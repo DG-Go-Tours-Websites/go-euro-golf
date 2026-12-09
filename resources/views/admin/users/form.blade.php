@@ -11,10 +11,16 @@
     <x-admin.field name="email" label="Email" type="email" :value="$user->email" required/>
     <x-admin.field name="role" label="Role" type="select" :options="\App\Models\AdminUser::ROLES" :value="old('role', $user->role ?? 'admin')" required
         help="Editors can only manage Packages, Pages, Travel guides, Media, Tour types and Destinations. Administrators can do everything."/>
-    <x-admin.field name="password" label="{{ $isNew ? 'Password' : 'New password (leave blank to keep)' }}" type="password" :required="$isNew" help="At least 12 characters."/>
+    <x-admin.field name="password" label="{{ $isNew ? 'Password' : 'New password (leave blank to keep)' }}" type="password" :required="$isNew" help="{{ \App\Support\StrongPassword::HELP }}"/>
     <x-admin.field name="password_confirmation" label="Confirm password" type="password" :required="$isNew"/>
     <div class="sm:col-span-2"><button class="btn btn-primary">Save</button></div>
 </form>
+@if(! $isNew && $user->hasTwoFactor())
+<form method="POST" action="{{ route('admin.users.reset-two-factor', $user) }}" class="mt-6" onsubmit="return confirm('Turn off two-factor authentication for {{ addslashes($user->name) }}?')">
+    @csrf<button class="btn btn-outline btn-sm">Reset two-factor authentication</button>
+    <p class="mt-1 text-xs text-ink-soft">Use this if they lost their phone and recovery codes.</p>
+</form>
+@endif
 @unless($isNew)
 <form method="POST" action="{{ route('admin.users.destroy', $user) }}" class="mt-6" x-data="{ sure: false }" @submit="if (!sure) { $event.preventDefault(); sure = true }">
     @csrf @method('DELETE')

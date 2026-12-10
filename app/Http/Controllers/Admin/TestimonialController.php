@@ -22,7 +22,8 @@ class TestimonialController extends AdminController
 
     public function store(Request $request)
     {
-        Testimonial::create($this->data($request));
+        $item = new Testimonial();
+        $this->versioned($item, fn () => $this->save($request, $item));
 
         return redirect()->route('admin.testimonials.index')->with('status', 'Testimonial added.');
     }
@@ -34,16 +35,21 @@ class TestimonialController extends AdminController
 
     public function update(Request $request, Testimonial $testimonial)
     {
-        $testimonial->update($this->data($request));
+        $this->versioned($testimonial, fn () => $this->save($request, $testimonial));
 
         return redirect()->route('admin.testimonials.index')->with('status', 'Testimonial saved.');
     }
 
     public function destroy(Testimonial $testimonial)
     {
-        $testimonial->delete();
+        $this->versioned($testimonial, fn () => $testimonial->delete());
 
-        return back()->with('status', 'Testimonial deleted.');
+        return back()->with('status', 'Testimonial moved to the Trash.');
+    }
+
+    public function save(Request $request, Testimonial $item): void
+    {
+        $item->fill($this->data($request))->save();
     }
 
     private function data(Request $request): array

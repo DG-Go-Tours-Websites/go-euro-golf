@@ -216,9 +216,9 @@ class SourceImport extends Command
         $hubs = $this->json('hubs.json');
         $i = 0;
         foreach (self::COUNTRIES + self::HIDDEN_COUNTRIES as $slug => $name) {
-            $existing = Destination::where('slug', $slug)->first();
+            $existing = Destination::withTrashed()->where('slug', $slug)->first();
             $sort = $i++;
-            if ($existing && ! $this->option('refresh')) {
+            if ($existing && ($existing->trashed() || ! $this->option('refresh'))) {
                 continue;
             }
             $h = $hubs[$slug] ?? [];
@@ -338,7 +338,10 @@ class SourceImport extends Command
         $n = 0;
 
         foreach ($this->limited($this->json('courses.json')) as $i => $c) {
-            $existing = GolfCourse::where('slug', $c['slug'])->first();
+            $existing = GolfCourse::withTrashed()->where('slug', $c['slug'])->first();
+            if ($existing?->trashed()) {
+                continue;   // someone deleted it in the admin: do not bring it back
+            }
             if ($existing && ! $this->option('refresh')) {
                 if (! $this->option('no-images') && ! $existing->image) {   // photo backfill of a seeded row
                     $gallery = array_slice(array_values(array_unique(array_filter(array_map(fn ($u) => $this->ref($u), array_merge(...array_column($c['tabs'], 'images') ?: [[]]))))), 0, 6);
@@ -590,8 +593,11 @@ class SourceImport extends Command
         $this->info('Blog posts');
         $n = 0;
         $source = $this->json('posts.json');
-        $firstRun = ! Post::whereIn('slug', array_column($source, 'slug'))->exists();
+        $firstRun = ! Post::withTrashed()->whereIn('slug', array_column($source, 'slug'))->exists();
         foreach ($source as $p) {
+            if (Post::onlyTrashed()->where('slug', $p['slug'])->exists()) {
+                continue;
+            }
             if (($post = Post::where('slug', $p['slug'])->first()) && ! $this->option('refresh')) {
                 if (! $this->option('no-images') && ! $post->image) {   // photo backfill
                     $post->update(['image' => $this->image($p['image'], $p['title'])]);

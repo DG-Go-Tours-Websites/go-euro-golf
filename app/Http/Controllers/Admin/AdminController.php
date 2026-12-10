@@ -68,6 +68,19 @@ abstract class AdminController extends Controller
         return $slug;
     }
 
+    /** One History entry (before/after, related data) for a whole save or delete, in the same transaction. */
+    protected function versioned(\Illuminate\Database\Eloquent\Model $model, \Closure $change, ?string $action = null): mixed
+    {
+        return app(\App\Services\Versioning\Versioner::class)->change($model, $change, $action);
+    }
+
+    /** sync() that does not drop links to items sitting in the Trash (they come back with the item). */
+    protected function syncKeepingTrashed(\Illuminate\Database\Eloquent\Relations\BelongsToMany $relation, array $ids): void
+    {
+        $trashed = (clone $relation)->onlyTrashed()->pluck($relation->getRelated()->getQualifiedKeyName())->all();
+        $relation->sync(array_values(array_unique(array_merge(array_map('intval', $ids), array_map('intval', $trashed)))));
+    }
+
     /** Textarea with one item per line -> array. */
     protected function lines(?string $text): array
     {

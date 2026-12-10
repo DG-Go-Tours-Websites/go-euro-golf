@@ -30,7 +30,7 @@ class GolfCourseController extends AdminController
     public function store(Request $request)
     {
         $course = new GolfCourse();
-        $this->save($request, $course);
+        $this->versioned($course, fn () => $this->save($request, $course));
 
         return redirect()->route('admin.golf-courses.edit', $course)->with('status', 'Golf course added.');
     }
@@ -42,16 +42,16 @@ class GolfCourseController extends AdminController
 
     public function update(Request $request, GolfCourse $golf_course)
     {
-        $this->save($request, $golf_course);
+        $this->versioned($golf_course, fn () => $this->save($request, $golf_course));
 
         return redirect()->route('admin.golf-courses.edit', $golf_course)->with('status', 'Golf course saved.');
     }
 
     public function destroy(GolfCourse $golf_course)
     {
-        $golf_course->delete();
+        $this->versioned($golf_course, fn () => $golf_course->delete());
 
-        return redirect()->route('admin.golf-courses.index')->with('status', 'Golf course deleted.');
+        return redirect()->route('admin.golf-courses.index')->with('status', 'Golf course moved to the Trash.');
     }
 
     private function formData(GolfCourse $course): array
@@ -64,7 +64,8 @@ class GolfCourseController extends AdminController
         ];
     }
 
-    private function save(Request $request, GolfCourse $course): void
+    /** Validates, sanitises and saves the form. Also used by History "Restore". */
+    public function save(Request $request, GolfCourse $course): void
     {
         $this->stripBrandFromSeoTitle($request);
         $rich = array_fill_keys(array_keys(GolfCourse::TABS), ['nullable', 'string', 'max:30000']);
@@ -102,7 +103,7 @@ class GolfCourseController extends AdminController
             'seo_title' => $data['seo_title'] ?? null, 'meta_description' => $data['meta_description'] ?? null,
         ] + collect(GolfCourse::TABS)->map(fn ($t, $col) => $this->clean($data[$col] ?? null))->all())->save();
 
-        $course->packages()->sync($data['packages'] ?? []);
+        $this->syncKeepingTrashed($course->packages(), $data['packages'] ?? []);
     }
 
     /** Upload fields of the tab photos: tab_{column}_{n} (GolfCourse::TAB_PHOTOS). */

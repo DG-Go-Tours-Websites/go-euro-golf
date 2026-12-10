@@ -22,7 +22,10 @@ class AdminUser extends Authenticatable implements WebAuthnAuthenticatable
      * Packages, Pages and Posts (travel guides), Media, and the Categories and Tags
      * (tour types and destinations). Everything else is administrators only.
      */
-    public const EDITOR_AREAS = ['packages', 'posts', 'pages', 'media', 'tour-types', 'destinations', 'travel-styles', 'golf-courses', 'account'];
+    public const EDITOR_AREAS = ['packages', 'posts', 'pages', 'media', 'tour-types', 'destinations', 'travel-styles', 'golf-courses', 'account', 'history'];
+
+    /** Editors may read the History, but only Administrators restore. */
+    private const ADMIN_ONLY_ROUTES = ['admin.history.preview', 'admin.history.restore'];
 
     protected $guarded = [];
 
@@ -65,6 +68,9 @@ class AdminUser extends Authenticatable implements WebAuthnAuthenticatable
         }
         if (in_array($routeName, ['admin.dashboard', 'admin.logout'], true)) {
             return true;
+        }
+        if (in_array($routeName, self::ADMIN_ONLY_ROUTES, true)) {
+            return false;
         }
         $parts = explode('.', (string) $routeName);
 

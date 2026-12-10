@@ -22,12 +22,11 @@ class TravelStyleController extends TaxonomyController
 
     public function update(Request $request, TravelStyle $travelStyle) { return $this->update_($request, $travelStyle); }
 
-    /** Packages only lose the link to this style; the packages themselves stay. */
+    /** Moved to the Trash; its package links are kept so a restore brings them back. */
     public function destroy(TravelStyle $travelStyle)
     {
-        $travelStyle->packages()->detach();
-        $travelStyle->delete();
+        $this->versioned($travelStyle, fn () => $travelStyle->delete());
 
-        return redirect()->route($this->routeBase.'.index')->with('status', 'Travel style deleted.');
+        return redirect()->route($this->routeBase.'.index')->with('status', 'Travel style moved to the Trash.');
     }
 }

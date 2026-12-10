@@ -25,6 +25,14 @@ class PageController extends AdminController
 
     public function update(Request $request, Page $page)
     {
+        $this->versioned($page, fn () => $this->save($request, $page));
+
+        return redirect()->route('admin.pages.edit', $page)->with('status', 'Page saved.');
+    }
+
+    /** Validates, sanitises and saves the form. Also used by History "Restore". */
+    public function save(Request $request, Page $page): void
+    {
         $this->stripBrandFromSeoTitle($request);
         $data = $request->validate([
             'title' => ['required', 'string', 'max:150'],
@@ -51,7 +59,5 @@ class PageController extends AdminController
             'meta_description' => $data['meta_description'] ?? null,
             'noindex' => $request->boolean('noindex'),
         ]);
-
-        return redirect()->route('admin.pages.edit', $page)->with('status', 'Page saved.');
     }
 }

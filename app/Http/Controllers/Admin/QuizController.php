@@ -22,12 +22,21 @@ class QuizController extends AdminController
             'type' => ['required', 'in:tiles,dropdown'],
         ], ['key.regex' => 'The answer key may only use lowercase letters, numbers and underscores.']);
 
-        QuizStep::create($data + ['sort' => (int) QuizStep::max('sort') + 1, 'is_active' => false]);
+        $step = new QuizStep();
+        $this->versioned($step, fn () => $step->fill($data + ['sort' => (int) QuizStep::max('sort') + 1, 'is_active' => false])->save());
 
         return back()->with('status', 'Step added (inactive). Add its answer options, then switch it on.');
     }
 
     public function update(Request $request, QuizStep $step)
+    {
+        $this->versioned($step, fn () => $this->save($request, $step));
+
+        return back()->with('status', 'Step "'.Str::limit($step->question, 40).'" saved.');
+    }
+
+    /** Validates and saves a step with its answer options. Also used by History "Restore". */
+    public function save(Request $request, QuizStep $step): void
     {
         $data = $request->validate([
             'question' => ['required', 'string', 'max:200'],
@@ -36,7 +45,7 @@ class QuizController extends AdminController
             // conditional step: shown only when the answer to another step is this value
             'show_if_key' => ['nullable', 'string', 'exists:quiz_steps,key', 'not_in:'.$step->key],
             'show_if_value' => ['nullable', 'required_with:show_if_key', 'string', 'max:120'],
-            'options' => ['nullable', 'array', 'max:20'],
+            'options' => ['nullable', 'array', 'max:40'],   // "How many nights" has 21
             'options.*.id' => ['nullable', 'integer'],
             'options.*.is_active' => ['nullable'],
             'options.*.label' => ['nullable', 'string', 'max:80'],
@@ -61,14 +70,12 @@ class QuizController extends AdminController
             $keep[] = $opt->id;
         }
         $step->options()->whereNotIn('id', $keep)->delete();
-
-        return back()->with('status', 'Step "'.Str::limit($step->question, 40).'" saved.');
     }
 
     public function destroy(QuizStep $step)
     {
-        $step->delete();
+        $this->versioned($step, fn () => $step->delete());
 
-        return back()->with('status', 'Step deleted.');
+        return back()->with('status', 'Step moved to the Trash.');
     }
 }

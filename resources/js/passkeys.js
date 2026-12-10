@@ -26,6 +26,22 @@ if (box && supported) {
     });
 }
 
+// Trash: confirm with a passkey before deleting permanently.
+const confirmButton = document.querySelector('[data-passkey-confirm]');
+if (confirmButton && supported) {
+    confirmButton.classList.remove('hidden');
+    confirmButton.addEventListener('click', async () => {
+        confirmButton.disabled = true;
+        const { success } = await Webpass.assert(csrf(confirmButton.dataset.optionsUrl), csrf(confirmButton.dataset.confirmUrl));
+        if (success) {
+            window.location.reload();
+            return;
+        }
+        confirmButton.disabled = false;
+        alert('That passkey was not accepted.');
+    });
+}
+
 // My security page: add a passkey.
 const add = document.querySelector('[data-passkey-add]');
 if (add) {

@@ -26,7 +26,8 @@ class FaqController extends AdminController
 
     public function store(Request $request)
     {
-        Faq::create($this->data($request));
+        $item = new Faq();
+        $this->versioned($item, fn () => $this->save($request, $item));
 
         return redirect()->route('admin.faqs.index')->with('status', 'FAQ added.');
     }
@@ -41,7 +42,7 @@ class FaqController extends AdminController
     public function update(Request $request, Faq $faq)
     {
         abort_if($faq->package_id, 404);
-        $faq->update($this->data($request));
+        $this->versioned($faq, fn () => $this->save($request, $faq));
 
         return redirect()->route('admin.faqs.index')->with('status', 'FAQ saved.');
     }
@@ -49,9 +50,14 @@ class FaqController extends AdminController
     public function destroy(Faq $faq)
     {
         abort_if($faq->package_id, 404);
-        $faq->delete();
+        $this->versioned($faq, fn () => $faq->delete());
 
-        return back()->with('status', 'FAQ deleted.');
+        return back()->with('status', 'FAQ moved to the Trash.');
+    }
+
+    public function save(Request $request, Faq $item): void
+    {
+        $item->fill($this->data($request))->save();
     }
 
     /** "Shows on" choices: '' = home page, 'tour_type_id:3' = that tour type page, and so on. */

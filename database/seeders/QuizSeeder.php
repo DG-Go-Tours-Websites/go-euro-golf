@@ -60,7 +60,7 @@ class QuizSeeder extends Seeder
         ];
 
         foreach ($steps as $i => [$key, $question, $type, $options, $ifKey, $ifValue]) {
-            $step = QuizStep::firstOrCreate(['key' => $key], ['question' => $question, 'type' => $type, 'show_if_key' => $ifKey, 'show_if_value' => $ifValue, 'sort' => $i, 'is_active' => true]);
+            $step = QuizStep::withTrashed()->firstOrCreate(['key' => $key], ['question' => $question, 'type' => $type, 'show_if_key' => $ifKey, 'show_if_value' => $ifValue, 'sort' => $i, 'is_active' => true]);
             if ($step->options()->exists()) {
                 continue;
             }

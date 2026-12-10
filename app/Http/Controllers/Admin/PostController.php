@@ -20,7 +20,7 @@ class PostController extends AdminController
     public function store(Request $request)
     {
         $post = new Post();
-        $this->save($request, $post);
+        $this->versioned($post, fn () => $this->save($request, $post));
 
         return redirect()->route('admin.posts.index')->with('status', 'Guide created.');
     }
@@ -32,19 +32,19 @@ class PostController extends AdminController
 
     public function update(Request $request, Post $post)
     {
-        $this->save($request, $post);
+        $this->versioned($post, fn () => $this->save($request, $post));
 
         return redirect()->route('admin.posts.index')->with('status', 'Guide saved.');
     }
 
     public function destroy(Post $post)
     {
-        $post->delete();
+        $this->versioned($post, fn () => $post->delete());
 
-        return back()->with('status', 'Guide deleted.');
+        return back()->with('status', 'Guide moved to the Trash.');
     }
 
-    private function save(Request $request, Post $post): void
+    public function save(Request $request, Post $post): void
     {
         $this->stripBrandFromSeoTitle($request);
         $d = $request->validate([

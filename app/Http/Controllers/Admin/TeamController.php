@@ -20,7 +20,8 @@ class TeamController extends AdminController
 
     public function store(Request $request)
     {
-        $this->save($request, new TeamMember());
+        $member = new TeamMember();
+        $this->versioned($member, fn () => $this->save($request, $member));
 
         return redirect()->route('admin.team.index')->with('status', 'Team member added.');
     }
@@ -32,19 +33,19 @@ class TeamController extends AdminController
 
     public function update(Request $request, TeamMember $team)
     {
-        $this->save($request, $team);
+        $this->versioned($team, fn () => $this->save($request, $team));
 
         return redirect()->route('admin.team.index')->with('status', 'Team member saved.');
     }
 
     public function destroy(TeamMember $team)
     {
-        $team->delete();
+        $this->versioned($team, fn () => $team->delete());
 
-        return back()->with('status', 'Team member deleted.');
+        return back()->with('status', 'Team member moved to the Trash.');
     }
 
-    private function save(Request $request, TeamMember $m): void
+    public function save(Request $request, TeamMember $m): void
     {
         $d = $request->validate([
             'name' => ['required', 'string', 'max:120'], 'role' => ['nullable', 'string', 'max:120'],

@@ -31,7 +31,7 @@
     <div class="flex flex-wrap items-center gap-2 border-b bg-gray-50 p-3" role="toolbar" aria-label="Bulk actions">
         <span class="mr-1 text-sm font-bold" aria-live="polite" x-text="ids.length ? ids.length + ' selected' : 'Tick packages to use bulk actions'"></span>
         @if($view === 'trash')
-            <button type="submit" formaction="{{ $bulk('restore') }}" name="_method" value="POST" class="{{ $btn }}" :disabled="!ids.length">Restore</button>
+            @if(! auth('admin')->user()->isEditor())<button type="submit" formaction="{{ $bulk('restore') }}" name="_method" value="POST" class="{{ $btn }}" :disabled="!ids.length">Restore</button>@endif
         @else
             <button type="submit" formaction="{{ $bulk('publish') }}" name="_method" value="POST" class="{{ $btn }}" :disabled="!ids.length">Publish</button>
             <button type="submit" formaction="{{ $bulk('unpublish') }}" name="_method" value="POST" class="{{ $btn }}" :disabled="!ids.length">Unpublish</button>

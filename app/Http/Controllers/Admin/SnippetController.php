@@ -21,7 +21,8 @@ class SnippetController extends AdminController
 
     public function store(Request $request)
     {
-        CodeSnippet::create($this->data($request));
+        $item = new CodeSnippet();
+        $this->versioned($item, fn () => $this->save($request, $item));
 
         return redirect()->route('admin.snippets.index')->with('status', 'Code added.');
     }
@@ -33,16 +34,21 @@ class SnippetController extends AdminController
 
     public function update(Request $request, CodeSnippet $snippet)
     {
-        $snippet->update($this->data($request));
+        $this->versioned($snippet, fn () => $this->save($request, $snippet));
 
         return redirect()->route('admin.snippets.index')->with('status', 'Code saved.');
     }
 
     public function destroy(CodeSnippet $snippet)
     {
-        $snippet->delete();
+        $this->versioned($snippet, fn () => $snippet->delete());
 
-        return redirect()->route('admin.snippets.index')->with('status', 'Code deleted.');
+        return redirect()->route('admin.snippets.index')->with('status', 'Code moved to the Trash.');
+    }
+
+    public function save(Request $request, CodeSnippet $item): void
+    {
+        $item->fill($this->data($request))->save();
     }
 
     private function data(Request $request): array

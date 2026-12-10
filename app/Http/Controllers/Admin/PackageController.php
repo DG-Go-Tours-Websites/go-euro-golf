@@ -36,7 +36,7 @@ class PackageController extends AdminController
     public function store(Request $request)
     {
         $package = new Package();
-        $this->save($request, $package);
+        $this->versioned($package, fn () => $this->save($request, $package));
 
         return redirect()->route('admin.packages.edit', $package)->with('status', 'Package created. Add gallery images below.');
     }
@@ -48,14 +48,14 @@ class PackageController extends AdminController
 
     public function update(Request $request, Package $package)
     {
-        $this->save($request, $package);
+        $this->versioned($package, fn () => $this->save($request, $package));
 
         return redirect()->route('admin.packages.edit', $package)->with('status', 'Package saved.');
     }
 
     public function destroy(Package $package)
     {
-        $package->delete();
+        $this->versioned($package, fn () => $package->delete());
 
         return redirect()->route('admin.packages.index')->with('status', 'Package moved to trash. You can restore it from the Trash tab.');
     }
@@ -72,13 +72,14 @@ class PackageController extends AdminController
             'feature' => ['is_featured' => true], 'unfeature' => ['is_featured' => false],
         ];
         if ($action === 'trash') {
-            $count = Package::whereIn('id', $ids)->get()->each->delete()->count();
+            $count = Package::whereIn('id', $ids)->get()->each(fn ($p) => $this->versioned($p, fn () => $p->delete()))->count();
             $done = 'moved to trash';
         } elseif ($action === 'restore') {
-            $count = $packages->onlyTrashed()->get()->each->restore()->count();
+            abort_if($request->user('admin')?->isEditor(), 403, 'Only administrators can restore.');
+            $count = $packages->onlyTrashed()->get()->each(fn ($p) => $this->versioned($p, fn () => $p->restore(), 'restored'))->count();
             $done = 'restored';
         } else {
-            $count = Package::whereIn('id', $ids)->get()->each->update($changes[$action])->count();   // one by one, so each change is recorded in the History
+            $count = Package::whereIn('id', $ids)->get()->each(fn ($p) => $this->versioned($p, fn () => $p->update($changes[$action])))->count();   // one by one, so each change has its own History entry
             $done = ['publish' => 'published', 'unpublish' => 'unpublished', 'sample' => 'marked as sample', 'unsample' => 'marked as not sample', 'feature' => 'featured on the home page', 'unfeature' => 'unfeatured'][$action];
         }
 
@@ -87,7 +88,7 @@ class PackageController extends AdminController
 
     public function toggle(Package $package, string $field)
     {
-        $package->update([$field => ! $package->$field]);
+        $this->versioned($package, fn () => $package->update([$field => ! $package->$field]));
 
         return back()->with('status', $field === 'is_published' ? ($package->is_published ? 'Package published.' : 'Package unpublished.') : ($package->is_featured ? 'Package featured on the home page.' : 'Package removed from featured.'));
     }
@@ -99,6 +100,7 @@ class PackageController extends AdminController
         $copy->slug = $this->slug(Package::class, $package->slug.'-copy', 'package-copy');
         $copy->is_published = false;
         $copy->is_featured = false;
+        $this->versioned($copy, function () use ($copy, $package) {
         $copy->save();
         $copy->travelStyles()->sync($package->travelStyles()->pluck('travel_styles.id'));
         $copy->golfCourses()->sync($package->golfCourses()->pluck('golf_courses.id'));
@@ -109,16 +111,19 @@ class PackageController extends AdminController
         foreach ($package->faqs as $faq) {
             Faq::create(['package_id' => $copy->id, 'question' => $faq->question, 'answer' => $faq->answer, 'sort' => $faq->sort]);
         }
+        });
 
         return redirect()->route('admin.packages.edit', $copy)->with('status', 'Duplicated as an unpublished draft.');
     }
 
     public function reorder(Request $request)
     {
-        foreach ((array) $request->input('sort', []) as $id => $n) {
-            Package::whereKey($id)->update(['sort' => (int) $n]);
-        }
-        \App\Models\ActivityLog::record('updated', null, null, 'Changed the order of the packages');
+        $order = (array) $request->input('sort', []);
+        \Illuminate\Support\Facades\DB::transaction(function () use ($order) {
+            foreach (Package::whereIn('id', array_keys($order))->get() as $package) {
+                $this->versioned($package, fn () => $package->update(['sort' => (int) $order[$package->id]]));
+            }
+        });
 
         return back()->with('status', 'Order saved.');
     }
@@ -137,7 +142,8 @@ class PackageController extends AdminController
         ];
     }
 
-    private function save(Request $request, Package $package): void
+    /** Validates, sanitises and saves the package form. Also used by History "Restore" so it passes the same rules. */
+    public function save(Request $request, Package $package): void
     {
         $rules = [
             'title' => ['required', 'string', 'max:150'],
@@ -221,13 +227,13 @@ class PackageController extends AdminController
             'og_image' => $data['og_image'] ?? null,
         ])->save();
 
-        $package->travelStyles()->sync($data['travel_styles'] ?? []);
-        $package->golfCourses()->sync($data['golf_courses'] ?? []);
+        $this->syncKeepingTrashed($package->travelStyles(), $data['travel_styles'] ?? []);
+        $this->syncKeepingTrashed($package->golfCourses(), $data['golf_courses'] ?? []);
         // the main destination is always listed, so only the extra ones are stored
-        $package->featuredDestinations()->sync(array_values(array_diff(array_map('intval', $data['featured_destinations'] ?? []), [(int) $package->destination_id])));
+        $this->syncKeepingTrashed($package->featuredDestinations(), array_values(array_diff(array_map('intval', $data['featured_destinations'] ?? []), [(int) $package->destination_id])));
 
-        // FAQs: replaced wholesale
-        $package->faqs()->delete();
+        // FAQs: replaced wholesale (they belong to the package, so they skip the Trash; the History snapshot keeps them)
+        $package->faqs()->forceDelete();
         foreach (collect($data['faqs'] ?? [])->filter(fn ($f) => filled($f['question'] ?? null) && filled($f['answer'] ?? null))->values() as $i => $f) {
             Faq::create(['package_id' => $package->id, 'question' => $f['question'], 'answer' => $f['answer'], 'sort' => $i]);
         }

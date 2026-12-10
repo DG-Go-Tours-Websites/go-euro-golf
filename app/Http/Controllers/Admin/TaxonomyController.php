@@ -42,7 +42,7 @@ abstract class TaxonomyController extends AdminController
     public function store(Request $request)
     {
         $item = new ($this->model)();
-        $this->save($request, $item);
+        $this->versioned($item, fn () => $this->save($request, $item));
 
         return redirect()->route($this->routeBase.'.index')->with('status', "{$this->label} created.");
     }
@@ -65,7 +65,7 @@ abstract class TaxonomyController extends AdminController
 
     protected function update_(Request $request, Model $item)
     {
-        $this->save($request, $item);
+        $this->versioned($item, fn () => $this->save($request, $item));
 
         return redirect()->route($this->routeBase.'.index')->with('status', "{$this->label} saved.");
     }
@@ -75,9 +75,9 @@ abstract class TaxonomyController extends AdminController
         if ($item->packages()->exists()) {
             return back()->withErrors(['delete' => "This {$this->label} is used by packages. Move or delete those packages first."]);
         }
-        $item->delete();
+        $this->versioned($item, fn () => $item->delete());
 
-        return redirect()->route($this->routeBase.'.index')->with('status', "{$this->label} deleted.");
+        return redirect()->route($this->routeBase.'.index')->with('status', "{$this->label} moved to the Trash.");
     }
 
     protected function extraFields(): array
@@ -85,7 +85,8 @@ abstract class TaxonomyController extends AdminController
         return $this->extra ?: ($this->hasIcon ? ['icon', 'highlights', 'inclusions'] : []);
     }
 
-    private function save(Request $request, Model $item): void
+    /** Validates, sanitises and saves the form. Also used by History "Restore". */
+    public function save(Request $request, Model $item): void
     {
         $this->stripBrandFromSeoTitle($request);
         $data = $request->validate([
@@ -131,9 +132,9 @@ abstract class TaxonomyController extends AdminController
             if ($this->packagePicker === 'featured') {
                 // packages whose main destination is this one are listed anyway, so only store the extra ones
                 $own = \App\Models\Package::where('destination_id', $item->id)->pluck('id')->all();
-                $item->featuredPackages()->sync(array_values(array_diff($ids, $own)));
+                $this->syncKeepingTrashed($item->featuredPackages(), array_values(array_diff($ids, $own)));
             } else {
-                $item->packages()->sync($ids);
+                $this->syncKeepingTrashed($item->packages(), $ids);
             }
         }
     }

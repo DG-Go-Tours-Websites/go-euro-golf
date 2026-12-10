@@ -18,7 +18,7 @@ class CatalogSeeder extends Seeder
     {
         $i = 0;
         foreach (SourceImport::TIERS as $slug => $name) {
-            TourType::firstOrCreate(['slug' => $slug], [
+            TourType::withTrashed()->firstOrCreate(['slug' => $slug], [
                 'name' => $name, 'sort' => $i++, 'is_active' => true,
                 'seo_title' => $name.'s', 'meta_description' => "{$name} packages from Go Euro Golf: legendary courses, hand-picked hotels and seamless planning.",
             ]);

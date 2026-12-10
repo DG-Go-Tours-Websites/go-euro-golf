@@ -20,7 +20,7 @@ class ActivityLog extends Model
     ];
 
     public const ACTIONS = [
-        'created' => 'Added', 'updated' => 'Updated', 'deleted' => 'Deleted', 'trashed' => 'Moved to trash', 'restored' => 'Restored',
+        'created' => 'Created', 'updated' => 'Updated', 'deleted' => 'Deleted permanently', 'trashed' => 'Deleted', 'restored' => 'Restored',
         'login' => 'Logged in', 'logout' => 'Logged out', 'login_failed' => 'Failed login', 'other' => 'Other',
     ];
 
@@ -31,7 +31,35 @@ class ActivityLog extends Model
 
     protected $guarded = [];
 
-    protected $casts = ['changes' => 'array', 'created_at' => 'datetime'];
+    protected $casts = ['changes' => 'array', 'before' => 'array', 'after' => 'array', 'created_at' => 'datetime'];
+
+    /** History is permanent: entries can never be edited or deleted through the application. */
+    protected static function booted(): void
+    {
+        static::updating(fn () => throw new \LogicException('History entries cannot be edited.'));
+        static::deleting(fn () => throw new \LogicException('History entries cannot be deleted.'));
+    }
+
+    /** A versioned change (App\Services\Versioning\Versioner). Errors are not swallowed, so the change rolls back with it. */
+    public static function write(string $action, Model $subject, ?array $changes, ?array $before, ?array $after, array $meta = []): self
+    {
+        $actor = auth('admin')->user();
+        $type = self::TYPES[$subject::class] ?? Str::headline(class_basename($subject));
+        $label = self::labelFor($subject);
+        $verb = strtolower(self::ACTIONS[$action] ?? $action);
+        $fields = $changes
+            ? ' ('.implode(', ', array_map(fn ($f) => str_replace('_', ' ', $f), array_slice(array_keys($changes), 0, 6))).(count($changes) > 6 ? ', ...' : '').')'
+            : '';
+
+        return static::create([
+            'admin_user_id' => $actor?->id, 'user_name' => $actor?->name ?? ($meta['actor_name'] ?? null), 'user_email' => $actor?->email,
+            'action' => $action, 'subject_type' => $type, 'subject_model' => $subject::class, 'subject_id' => $subject->getKey(),
+            'subject_label' => Str::limit($label, 250),
+            'summary' => Str::limit($meta['summary'] ?? ucfirst($verb).' '.strtolower($type).' "'.Str::limit($label, 80).'"'.$fields, 490),
+            'changes' => $changes, 'before' => $before, 'after' => $after, 'restored_from_id' => $meta['restored_from_id'] ?? null,
+            'ip' => app()->runningInConsole() && ! app()->runningUnitTests() ? null : request()?->ip(),
+        ]);
+    }
 
     /** Records a change made by the signed-in admin user. Does nothing for public visitors, seeders and queue jobs. Never throws. */
     public static function record(string $action, ?Model $subject = null, ?array $changes = null, ?string $summary = null, ?AdminUser $actor = null): void
@@ -82,7 +110,7 @@ class ActivityLog extends Model
         return $out;
     }
 
-    private static function labelFor(Model $m): string
+    public static function labelFor(Model $m): string
     {
         if ($m instanceof Setting) {
             return (string) $m->key;
@@ -114,7 +142,7 @@ class ActivityLog extends Model
         return $out;
     }
 
-    private static function short(mixed $v): ?string
+    public static function short(mixed $v): ?string
     {
         if ($v === null) {
             return null;

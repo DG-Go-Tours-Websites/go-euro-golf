@@ -87,7 +87,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('security/threat-test', [Admin\SecurityController::class, 'threatTest'])->name('security.threat-test');
         Route::post('security/blocks', [Admin\SecurityController::class, 'block'])->name('security.block');
         Route::delete('security/blocks/{ip}', [Admin\SecurityController::class, 'unblock'])->where('ip', '[0-9a-fA-F:.]+')->name('security.unblock');
-        Route::get('history', [Admin\HistoryController::class, 'index'])->name('history.index');   // who changed what and when (administrators only)
+        // History: who changed what (Editors may read); restoring and the Trash are for administrators only
+        Route::get('history', [Admin\HistoryController::class, 'index'])->name('history.index');
+        Route::get('history/{log}', [Admin\HistoryController::class, 'show'])->name('history.show');
+        Route::post('history/{log}/preview', [Admin\HistoryController::class, 'preview'])->name('history.preview');
+        Route::post('history/{log}/restore', [Admin\HistoryController::class, 'restore'])->name('history.restore');
+        Route::get('trash', [Admin\TrashController::class, 'index'])->name('trash.index');
+        Route::post('trash/passkey/options', [Admin\TrashController::class, 'passkeyOptions'])->middleware('throttle:admin-passkey')->name('trash.passkey.options');
+        Route::post('trash/passkey', [Admin\TrashController::class, 'passkeyConfirm'])->middleware('throttle:admin-passkey')->name('trash.passkey.confirm');
+        Route::post('trash/{type}/{id}/restore', [Admin\TrashController::class, 'restore'])->whereNumber('id')->name('trash.restore');
+        Route::delete('trash/{type}/{id}', [Admin\TrashController::class, 'destroy'])->whereNumber('id')->middleware('throttle:10,1')->name('trash.destroy');
         Route::post('users/{user}/reset-two-factor', [Admin\AdminUserController::class, 'resetTwoFactor'])->name('users.reset-two-factor');   // for someone who lost their phone and recovery codes
         Route::resource('users', Admin\AdminUserController::class)->except('show');
         Route::get('media', [Admin\MediaController::class, 'index'])->name('media.index');

@@ -66,15 +66,11 @@ class Countries
         }
         $n = strlen(self::national($iso, $phone));
         [$min, $max] = self::LENGTHS[$iso] ?? [4, 14];
-        $expect = $min === $max ? "{$min} digits" : "{$min} to {$max} digits";
         if ($n === 0) {
             return 'Please enter your phone number.';
         }
-        if ($n < $min) {
-            return "This number is too short. Numbers in ".self::all()[$iso][0]." have {$expect} after {$dial}.";
-        }
-        if ($n > $max) {
-            return "This number is too long. Numbers in ".self::all()[$iso][0]." have {$expect} after {$dial}.";
+        if ($n < $min || $n > $max) {
+            return 'Please use a correct phone number.';
         }
 
         return null;

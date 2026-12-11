@@ -48,7 +48,7 @@ class EnquiryService
         return [
             'consent.accepted' => 'Please tick the box to agree to the Terms and Conditions, Privacy Policy and SMS consent.',
             'g-recaptcha-response.required' => 'Please tick "I\'m not a robot".',
-            'phone.regex' => 'Please enter a valid phone number.',
+            'phone.regex' => 'Please use a correct phone number.',
             'package_id.exists' => 'That package is no longer available.',
         ];
     }
